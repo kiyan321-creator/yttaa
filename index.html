@@ -38,7 +38,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 13, 20, 0.88);
+      background: rgba(11, 13, 20, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 14px 16px;
@@ -79,14 +79,14 @@
       gap: 5px;
     }
     .icon-btn.admin-active {
-      background: rgba(108, 92, 231, 0.2);
+      background: rgba(108, 92, 231, 0.22);
       border-color: var(--primary);
       color: #b8afff;
     }
 
     .container { max-width: 760px; margin: 0 auto; padding: 16px; }
 
-    /* Bilah Fitur Web-to-APK */
+    /* Bilah Menu Fitur Web */
     .hub-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -103,6 +103,7 @@
       transition: transform 0.15s ease, border-color 0.2s;
       text-decoration: none;
       color: var(--text);
+      position: relative;
     }
     .hub-item:active { transform: scale(0.96); }
     .hub-item.active {
@@ -111,6 +112,18 @@
     }
     .hub-icon { font-size: 20px; margin-bottom: 4px; display: block; }
     .hub-label { font-size: 11px; font-weight: 700; display: block; }
+    .badge-count {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--accent);
+      color: #0b0d14;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 10px;
+      display: none;
+    }
 
     /* Hero Spotlight */
     .hero-card {
@@ -352,7 +365,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 7, 12, 0.82);
+      background: rgba(5, 7, 12, 0.84);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
@@ -366,7 +379,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 18px;
@@ -448,6 +461,40 @@
       margin-top: 4px;
     }
 
+    /* Item Riwayat Unduhan & Request */
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+    .history-info { flex: 1; min-width: 0; }
+    .history-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-meta { font-size: 11px; color: var(--accent); margin-top: 3px; }
+    .btn-mini {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
     .empty-state {
       text-align: center;
       padding: 40px 16px;
@@ -485,30 +532,32 @@
       <div class="brand-logo">Y</div>
       <div>
         <div class="brand-title">YTTAA HUB</div>
-        <div class="brand-sub" id="envBadge">Katalog Game & Aplikasi</div>
+        <div class="brand-sub">Katalog Game, Anime &amp; Tools</div>
       </div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" onclick="bukaModal('modalRequest')">📩 Request</button>
       <button class="icon-btn" id="btnAdminToggle" onclick="klikTombolAdmin()">🔐 Admin</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- Navigasi Pintas Web-to-APK -->
+    <!-- Navigasi Pintas Web -->
     <nav class="hub-strip">
-      <div class="hub-item active" onclick="bukaFiturHub('game')">
+      <div class="hub-item active" onclick="bukaFiturWeb('game')">
         <span class="hub-icon">🎮</span>
         <span class="hub-label">Katalog Game</span>
       </div>
-      <div class="hub-item" onclick="bukaFiturHub('anime')">
+      <a class="hub-item" href="https://animasu.me/" target="_blank" rel="noopener">
         <span class="hub-icon">🎬</span>
         <span class="hub-label">Nonton Anime</span>
-      </div>
-      <div class="hub-item" onclick="bukaFiturHub('tiktok')">
+      </a>
+      <a class="hub-item" href="https://ssstik.io/" target="_blank" rel="noopener">
         <span class="hub-icon">📥</span>
         <span class="hub-label">TT Downloader</span>
-      </div>
-      <div class="hub-item" onclick="bukaFiturHub('unduhan')">
+      </a>
+      <div class="hub-item" onclick="bukaModalUnduhan()">
+        <span class="badge-count" id="dlBadgeCount">0</span>
         <span class="hub-icon">📂</span>
         <span class="hub-label">Unduhan</span>
       </div>
@@ -561,6 +610,54 @@
       </div>
       <p id="detDesc" style="font-size:13px;color:#cbd5e1;line-height:1.6;margin-bottom:16px;white-space:pre-line;"></p>
       <button class="btn-submit" id="detDlBtn">⬇ Download File</button>
+    </div>
+  </div>
+
+  <!-- Modal Unduhan & Pemutar File Lokal Web -->
+  <div class="modal-backdrop" id="modalUnduhan">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📂 Riwayat Unduhan</h3>
+        <button class="close-modal" onclick="tutupModal('modalUnduhan')">✕</button>
+      </div>
+
+      <label class="upload-zone" style="margin-bottom:12px;">
+        🎬 Buka &amp; Putar Video / Audio dari HP
+        <input type="file" accept="video/*,audio/*" onchange="putarMediaLokalWeb(this)" style="display:none;" />
+      </label>
+
+      <div id="wadahPlayerWeb" style="display:none;margin-bottom:14px;background:var(--bg);padding:10px;border-radius:12px;border:1px solid var(--border);"></div>
+
+      <div id="listRiwayatWeb" style="max-height:260px;overflow-y:auto;"></div>
+
+      <button onclick="hapusSemuaRiwayatWeb()" style="width:100%;margin-top:10px;padding:10px;background:rgba(255,118,117,0.16);color:var(--danger);border:none;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">
+        Hapus Semua Riwayat
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Request Game -->
+  <div class="modal-backdrop" id="modalRequest">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📩 Request Game / Aplikasi</h3>
+        <button class="close-modal" onclick="tutupModal('modalRequest')">✕</button>
+      </div>
+      <form onsubmit="kirimRequest(event)">
+        <div class="form-group">
+          <label>Nama Pengirim (Opsional)</label>
+          <input type="text" id="reqPengirim" placeholder="Nama atau panggilanmu..." />
+        </div>
+        <div class="form-group">
+          <label>Nama Game / Aplikasi yang Diminta *</label>
+          <input type="text" id="reqNama" required placeholder="Contoh: GTA San Andreas Lite / PPSSPP Gold" />
+        </div>
+        <div class="form-group">
+          <label>Catatan Tambahan (Opsional)</label>
+          <textarea id="reqCatatan" placeholder="Versi mod, ukuran ringan, atau keterangan lainnya..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="btnKirimReq">Kirim Request ke Admin</button>
+      </form>
     </div>
   </div>
 
@@ -619,14 +716,21 @@
           <input type="url" id="inDownloadUrl" required placeholder="https://..." />
         </div>
         <div class="form-group">
-          <label>Deskripsi & Ukuran File</label>
+          <label>Deskripsi &amp; Ukuran File</label>
           <textarea id="inDescription" required placeholder="Contoh: Ukuran 450 MB • Genre Action RPG • Offline"></textarea>
         </div>
         <button type="submit" class="btn-submit" id="btnSimpanGame">Simpan ke Katalog</button>
       </form>
 
-      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
-        <button onclick="logoutAdmin()" style="background:rgba(255,118,117,0.2);color:var(--danger);border:none;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">Keluar Admin</button>
+      <!-- Daftar Request Masuk untuk Admin -->
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:13px;font-weight:800;color:var(--accent);">📩 Request dari Pengguna (<span id="reqTotalCount">0</span>)</span>
+          <button onclick="logoutAdmin()" style="background:rgba(255,118,117,0.2);color:var(--danger);border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">Keluar Admin</button>
+        </div>
+        <div id="listRequestAdmin" style="max-height:190px;overflow-y:auto;">
+          <div style="font-size:12px;color:var(--muted);">Memuat daftar request...</div>
+        </div>
       </div>
     </div>
   </div>
@@ -658,19 +762,130 @@
     let isAdmin = false;
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80";
 
-    const isNativeApp = typeof window.YttaaNative !== 'undefined';
-    if (isNativeApp) {
-      document.getElementById('envBadge').textContent = 'Terhubung ke Yttaa App';
-    }
-
     window.tampilToast = function(msg) {
       const t = document.getElementById('toastMsg');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2600);
+      setTimeout(() => t.classList.remove('show'), 2700);
     };
 
-    // Kompresi & Konversi Foto dari Galeri HP
+    window.bukaModal = function(id) { document.getElementById(id).classList.add('open'); };
+    window.tutupModal = function(id) { document.getElementById(id).classList.remove('open'); };
+
+    window.bukaFiturWeb = function(fitur) {
+      if (fitur === 'game') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    // --- Manajemen Riwayat Unduhan Web (LocalStorage) ---
+    function ambilRiwayatWeb() {
+      try {
+        const list = JSON.parse(localStorage.getItem('yttaa_web_downloads') || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function simpanRiwayatWeb(list) {
+      try {
+        localStorage.setItem('yttaa_web_downloads', JSON.stringify(list.slice(0, 30)));
+      } catch (e) {}
+      updateBadgeUnduhan();
+    }
+
+    function updateBadgeUnduhan() {
+      const list = ambilRiwayatWeb();
+      const badge = document.getElementById('dlBadgeCount');
+      if (list.length > 0) {
+        badge.style.display = 'inline-block';
+        badge.textContent = list.length;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    window.bukaModalUnduhan = function() {
+      renderRiwayatWeb();
+      bukaModal('modalUnduhan');
+    };
+
+    function renderRiwayatWeb() {
+      const wadah = document.getElementById('listRiwayatWeb');
+      const list = ambilRiwayatWeb();
+      if (!list.length) {
+        wadah.innerHTML = '<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:12px;">Belum ada riwayat unduhan.<br>Klik tombol Unduh pada game untuk mulai mengunduh.</div>';
+        return;
+      }
+      wadah.innerHTML = list.map((item, idx) => `
+        <div class="history-item">
+          <div class="history-info">
+            <div class="history-title">🎮 ${item.title}</div>
+            <div class="history-meta">${item.category.toUpperCase()} • ${item.waktu}</div>
+          </div>
+          <a class="btn-mini" href="${item.url}" target="_blank" rel="noopener">Buka Link</a>
+          <button class="btn-mini" style="color:var(--danger);" onclick="hapusSatuRiwayatWeb(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    window.hapusSatuRiwayatWeb = function(idx) {
+      const list = ambilRiwayatWeb();
+      list.splice(idx, 1);
+      simpanRiwayatWeb(list);
+      renderRiwayatWeb();
+    };
+
+    window.hapusSemuaRiwayatWeb = function() {
+      simpanRiwayatWeb([]);
+      renderRiwayatWeb();
+      tampilToast('Riwayat unduhan dibersihkan');
+    };
+
+    window.putarMediaLokalWeb = function(input) {
+      const file = input.files && input.files[0];
+      const wadah = document.getElementById('wadahPlayerWeb');
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const isAudio = file.type.startsWith('audio') || file.name.toLowerCase().endsWith('.mp3');
+      wadah.style.display = 'block';
+      wadah.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:12px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;">${file.name}</span>
+          <button onclick="document.getElementById('wadahPlayerWeb').style.display='none';document.getElementById('wadahPlayerWeb').innerHTML='';" style="background:var(--surface-2);color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">✕</button>
+        </div>
+        ${isAudio
+          ? `<audio controls autoplay src="${url}" style="width:100%;"></audio>`
+          : `<video controls autoplay playsinline src="${url}" style="width:100%;max-height:220px;border-radius:8px;background:#000;"></video>`}
+      `;
+    };
+
+    // --- Proses Unduh Game di Web ---
+    window.mulaiUnduhGameById = function(id) {
+      const item = semuaData.find(g => g.id === id);
+      if (!item || !item.downloadUrl) {
+        return tampilToast('Tautan unduhan belum tersedia');
+      }
+
+      const list = ambilRiwayatWeb();
+      const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      list.unshift({
+        title: item.title || 'Game YTTAA',
+        category: item.category || 'game',
+        url: item.downloadUrl,
+        waktu: waktu
+      });
+      simpanRiwayatWeb(list);
+
+      tampilToast('Membuka halaman unduhan...');
+      const win = window.open(item.downloadUrl, '_blank', 'noopener');
+      if (!win) {
+        window.location.href = item.downloadUrl;
+      }
+    };
+
+    // --- Kompresi Foto Lokal untuk Admin ---
     window.prosesFotoLokal = function(input) {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -708,47 +923,7 @@
       }
     };
 
-    // Jembatan Navigasi Web-to-APK
-    window.bukaFiturHub = function(fitur) {
-      if (fitur === 'game') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      if (isNativeApp && typeof window.YttaaNative.openFeature === 'function') {
-        window.YttaaNative.openFeature(fitur);
-        return;
-      }
-      if (fitur === 'anime') {
-        window.location.href = 'https://animasu.me/';
-      } else if (fitur === 'tiktok') {
-        window.location.href = 'https://ssstik.io/';
-      } else if (fitur === 'unduhan') {
-        if (window.location.hash === '#riwayat-unduhan') {
-          window.location.hash = '';
-        }
-        window.location.hash = '#riwayat-unduhan';
-      }
-    };
-
-    // Jembatan Download (Fix WebView AppMint)
-    window.mulaiUnduhGameById = function(id) {
-      const item = semuaData.find(g => g.id === id);
-      if (!item || !item.downloadUrl) {
-        return tampilToast('Tautan unduhan belum tersedia');
-      }
-      if (isNativeApp && typeof window.YttaaNative.startDownload === 'function') {
-        window.YttaaNative.startDownload(item.title || 'Game Yttaa', item.downloadUrl);
-        tampilToast('Memulai unduhan: ' + (item.title || 'Game'));
-      } else {
-        tampilToast('Membuka halaman unduhan...');
-        window.location.href = item.downloadUrl;
-      }
-    };
-
-    window.bukaModal = function(id) { document.getElementById(id).classList.add('open'); };
-    window.tutupModal = function(id) { document.getElementById(id).classList.remove('open'); };
-
-    // Pantau Koleksi Firestore "games"
+    // --- Pantau Koleksi Firestore "games" ---
     onSnapshot(collection(db, "games"), (snapshot) => {
       semuaData = [];
       snapshot.forEach((d) => {
@@ -842,13 +1017,47 @@
       bukaModal('modalDetail');
     };
 
-    // Autentikasi & Panel Admin
+    // --- Fitur Request Pengguna ke Firestore ---
+    window.kirimRequest = async function(e) {
+      e.preventDefault();
+      const pengirim = document.getElementById('reqPengirim').value.trim() || 'Anonim';
+      const nama = document.getElementById('reqNama').value.trim();
+      const catatan = document.getElementById('reqCatatan').value.trim();
+      if (!nama) return;
+
+      const btn = document.getElementById('btnKirimReq');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+
+      try {
+        await addDoc(collection(db, "requests"), {
+          pengirim,
+          nama,
+          catatan,
+          waktu: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+          createdAt: serverTimestamp()
+        });
+        document.getElementById('reqPengirim').value = '';
+        document.getElementById('reqNama').value = '';
+        document.getElementById('reqCatatan').value = '';
+        tutupModal('modalRequest');
+        tampilToast('Request berhasil dikirim ke Admin!');
+      } catch (err) {
+        tampilToast('Gagal mengirim: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Request ke Admin';
+      }
+    };
+
+    // --- Autentikasi & Panel Admin ---
     onAuthStateChanged(auth, (user) => {
       isAdmin = !!user;
       const btn = document.getElementById('btnAdminToggle');
       if (isAdmin) {
         btn.textContent = '⚙ Panel';
         btn.classList.add('admin-active');
+        pantauRequestAdmin();
       } else {
         btn.textContent = '🔐 Admin';
         btn.classList.remove('admin-active');
@@ -951,6 +1160,48 @@
         tampilToast('Gagal menghapus: ' + err.message);
       }
     };
+
+    // --- Pantau & Hapus Request di Panel Admin ---
+    function pantauRequestAdmin() {
+      onSnapshot(collection(db, "requests"), (snap) => {
+        const wadah = document.getElementById('listRequestAdmin');
+        const counter = document.getElementById('reqTotalCount');
+        counter.textContent = snap.size;
+
+        if (snap.empty) {
+          wadah.innerHTML = '<div style="font-size:12px;color:var(--muted);">Belum ada request masuk dari pengguna.</div>';
+          return;
+        }
+        let html = '';
+        snap.forEach(d => {
+          const r = d.data();
+          html += `
+            <div class="history-item">
+              <div class="history-info">
+                <div class="history-title" style="white-space:normal;">${r.nama || 'Tanpa Judul'}</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">Dari: ${r.pengirim || 'Anonim'} ${r.waktu ? '• ' + r.waktu : ''}</div>
+                ${r.catatan ? `<div style="font-size:11px;color:#cbd5e1;margin-top:4px;">"${r.catatan}"</div>` : ''}
+              </div>
+              <button class="btn-mini" style="color:var(--success);" onclick="hapusRequestAdmin('${d.id}')">✓ Selesai</button>
+            </div>
+          `;
+        });
+        wadah.innerHTML = html;
+      }, (err) => {
+        document.getElementById('listRequestAdmin').innerHTML = `<div style="font-size:11px;color:var(--danger);">Periksa aturan Firestore untuk koleksi 'requests': ${err.message}</div>`;
+      });
+    }
+
+    window.hapusRequestAdmin = async function(reqId) {
+      try {
+        await deleteDoc(doc(db, "requests", reqId));
+        tampilToast('Request ditandai selesai & dihapus');
+      } catch (err) {
+        tampilToast('Gagal menghapus request: ' + err.message);
+      }
+    };
+
+    updateBadgeUnduhan();
   </script>
 </body>
 </html>
