@@ -392,6 +392,42 @@
       min-height: 85px;
     }
 
+    /* Gallery Picker Box */
+    .gallery-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .logo-preview {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .gallery-controls {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gallery-status {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .error-msg {
       color: #f87171;
       font-size: 13px;
@@ -496,8 +532,18 @@
           <input type="text" id="gameName" placeholder="Contoh: GTA San Andreas Lite" required />
         </div>
         <div class="form-group">
-          <label for="gameLogo">URL Gambar / Logo Game</label>
-          <input type="url" id="gameLogo" placeholder="https://contoh.com/logo-game.png" required />
+          <label>Logo Game (Pilih dari Galeri HP)</label>
+          <div class="gallery-box">
+            <img id="logoPreview" class="logo-preview hidden" src="" alt="Preview" />
+            <div class="gallery-controls">
+              <label for="galleryFileInput" class="btn btn-primary" style="margin: 0; padding: 8px 12px; font-size: 12.5px; color: #fff;">
+                &#128193; Pilih dari Galeri
+              </label>
+              <input type="file" id="galleryFileInput" accept="image/*" class="hidden" />
+              <div id="galleryStatus" class="gallery-status">Belum ada gambar dipilih</div>
+            </div>
+          </div>
+          <input type="text" id="gameLogo" placeholder="Atau tempel link gambar langsung (opsional)" required />
         </div>
         <div class="form-group">
           <label for="gameDesc">Deskripsi Game</label>
@@ -572,6 +618,9 @@
     const editGameId = document.getElementById("editGameId");
     const gameName = document.getElementById("gameName");
     const gameLogo = document.getElementById("gameLogo");
+    const galleryFileInput = document.getElementById("galleryFileInput");
+    const logoPreview = document.getElementById("logoPreview");
+    const galleryStatus = document.getElementById("galleryStatus");
     const gameDesc = document.getElementById("gameDesc");
     const gameUrl = document.getElementById("gameUrl");
     const gameFormError = document.getElementById("gameFormError");
@@ -593,6 +642,62 @@
         closeModal(document.getElementById(targetId));
       });
     });
+
+    // Kompres gambar dari galeri otomatis agar ringan & langsung masuk database
+    galleryFileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      galleryStatus.textContent = "Memproses gambar...";
+      const reader = new FileReader();
+
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSize = 220;
+          let w = img.width;
+          let h = img.height;
+
+          if (w > h && w > maxSize) {
+            h = Math.round((h * maxSize) / w);
+            w = maxSize;
+          } else if (h > maxSize) {
+            w = Math.round((w * maxSize) / h);
+            h = maxSize;
+          }
+
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const compressedDataUrl = canvas.toDataURL("image/webp", 0.8);
+          gameLogo.value = compressedDataUrl;
+          logoPreview.src = compressedDataUrl;
+          logoPreview.classList.remove("hidden");
+          galleryStatus.textContent = "Siap disimpan (" + file.name + ")";
+        };
+        img.src = ev.target.result;
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    function syncLogoPreview() {
+      const val = gameLogo.value.trim();
+      if (val) {
+        logoPreview.src = val;
+        logoPreview.onerror = () => { logoPreview.src = FALLBACK_LOGO; };
+        logoPreview.classList.remove("hidden");
+        galleryStatus.textContent = val.startsWith("data:image") ? "Gambar dari galeri siap" : "Menggunakan link URL";
+      } else {
+        logoPreview.classList.add("hidden");
+        galleryStatus.textContent = "Belum ada gambar dipilih";
+      }
+    }
+
+    gameLogo.addEventListener("input", syncLogoPreview);
 
     // Pantau status login admin
     onAuthStateChanged(auth, (user) => {
@@ -729,6 +834,8 @@
             gameLogo.value = game.logoUrl || "";
             gameDesc.value = game.description || "";
             gameUrl.value = game.downloadUrl || "";
+            galleryFileInput.value = "";
+            syncLogoPreview();
             gameFormError.style.display = "none";
             openModal(gameModal);
           });
@@ -758,6 +865,9 @@
       gameModalTitle.textContent = "Tambah Game Baru";
       editGameId.value = "";
       gameForm.reset();
+      galleryFileInput.value = "";
+      logoPreview.classList.add("hidden");
+      galleryStatus.textContent = "Belum ada gambar dipilih";
       gameFormError.style.display = "none";
       openModal(gameModal);
     });
