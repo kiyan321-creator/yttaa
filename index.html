@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YTTAA — Anime Game Catalog</title>
+  <title>YTTAA — Anime Game & APK Catalog</title>
   <style>
     :root {
       --bg-base: #070912;
@@ -223,30 +223,39 @@
       color: var(--text-muted);
     }
 
+    /* Menu Kategori Utama: Semua, Game, APK */
     .filter-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
       margin-bottom: 12px;
     }
 
     .chip {
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 10px 14px;
+      border-radius: 16px;
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      color: #fff;
     }
 
     .chip.active {
       color: #fff;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(244, 114, 182, 0.32));
-      border-color: rgba(56, 189, 248, 0.6);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(244, 114, 182, 0.35));
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
     }
 
     .catalog-head {
@@ -529,7 +538,7 @@
         <div class="brand-badge">YT</div>
         <div class="brand-text">
           <h1>YTTAA CATALOG</h1>
-          <span>Anime Edition • Game &amp; Mod Hub</span>
+          <span>Anime Edition • Game &amp; APK Hub</span>
         </div>
       </div>
 
@@ -546,7 +555,7 @@
           id="searchInput"
           class="glass-input"
           type="search"
-          placeholder="Cari game, mod, atau kategori..."
+          placeholder="Cari item di Semua, Game, atau APK..."
           oninput="renderGames()"
         />
       </div>
@@ -570,15 +579,15 @@
       </div>
     </section>
 
+    <!-- Menu Kategori: Semua, Game, APK -->
     <div class="filter-bar" id="filterBar">
       <button class="chip active" type="button" data-cat="ALL" onclick="setCategory('ALL', this)">Semua</button>
-      <button class="chip" type="button" data-cat="Mod" onclick="setCategory('Mod', this)">Mod</button>
-      <button class="chip" type="button" data-cat="Offline" onclick="setCategory('Offline', this)">Offline</button>
-      <button class="chip" type="button" data-cat="Action" onclick="setCategory('Action', this)">Action</button>
+      <button class="chip" type="button" data-cat="Game" onclick="setCategory('Game', this)">Game</button>
+      <button class="chip" type="button" data-cat="APK" onclick="setCategory('APK', this)">APK</button>
     </div>
 
     <div class="catalog-head">
-      <h2>Daftar Game</h2>
+      <h2 id="catalogTitle">Semua Item</h2>
       <span class="item-count" id="itemCount">0 item</span>
     </div>
 
@@ -589,24 +598,24 @@
   <div class="modal-backdrop" id="modalRequest">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>✦ Request Game Baru</h3>
+        <h3>✦ Request Game / APK</h3>
         <button class="close-btn" type="button" onclick="closeModal('modalRequest')">✕</button>
       </div>
       <form onsubmit="submitRequest(event)">
         <div class="field-group">
-          <label>Nama Game</label>
-          <input id="reqTitle" class="glass-input" type="text" placeholder="Contoh: GTA San Andreas Mod" required />
+          <label>Nama Game atau APK</label>
+          <input id="reqTitle" class="glass-input" type="text" placeholder="Contoh: Extreme Car Driving Simulator" required />
         </div>
         <div class="field-group">
           <label>Catatan / Versi / Tipe</label>
-          <textarea id="reqNote" class="glass-input" placeholder="Tulis versi atau mod yang diinginkan..."></textarea>
+          <textarea id="reqNote" class="glass-input" placeholder="Tulis versi atau catatan tambahan..."></textarea>
         </div>
         <button class="btn-primary" type="submit">Kirim Request ke Admin</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL LAPORAN BUG (Mekanisme disamakan dengan Request -> Firebase) -->
+  <!-- MODAL LAPORAN BUG -->
   <div class="modal-backdrop" id="modalBug">
     <div class="modal-card">
       <div class="modal-head">
@@ -615,7 +624,7 @@
       </div>
       <form onsubmit="submitBugReport(event)">
         <div class="field-group">
-          <label>Game atau Bagian yang Bermasalah</label>
+          <label>Game / APK / Bagian yang Bermasalah</label>
           <input id="bugTarget" class="glass-input" type="text" placeholder="Contoh: Extreme Car Driving Simulator" required />
         </div>
         <div class="field-group">
@@ -646,15 +655,19 @@
 
       <div id="adminLoginBox">
         <div class="field-group">
-          <label>Masukkan PIN Admin (Default: 1234)</label>
-          <input id="adminPinInput" class="glass-input" type="password" placeholder="PIN Admin" />
+          <label>Username Admin</label>
+          <input id="adminUserInput" class="glass-input" type="text" placeholder="Username admin" autocomplete="username" />
+        </div>
+        <div class="field-group">
+          <label>Password Admin</label>
+          <input id="adminPassInput" class="glass-input" type="password" placeholder="Password admin" autocomplete="current-password" />
         </div>
         <button class="btn-primary" type="button" onclick="verifyAdmin()">Masuk Admin</button>
       </div>
 
       <div id="adminDashboard" class="hidden">
         <div class="admin-tabs">
-          <button class="admin-tab active" type="button" onclick="switchAdminTab('games', this)">+ Game</button>
+          <button class="admin-tab active" type="button" onclick="switchAdminTab('games', this)">+ Item</button>
           <button class="admin-tab" type="button" onclick="switchAdminTab('requests', this)">Request (<span id="countReq">0</span>)</button>
           <button class="admin-tab" type="button" onclick="switchAdminTab('bugs', this)">Bug (<span id="countBug">0</span>)</button>
         </div>
@@ -662,12 +675,15 @@
         <div id="adminTab-games">
           <form onsubmit="adminAddGame(event)">
             <div class="field-group">
-              <label>Judul Game</label>
-              <input id="gTitle" class="glass-input" type="text" placeholder="Nama game" required />
+              <label>Judul Game / APK</label>
+              <input id="gTitle" class="glass-input" type="text" placeholder="Nama game atau APK" required />
             </div>
             <div class="field-group">
-              <label>Kategori (Mod / Offline / Action)</label>
-              <input id="gCategory" class="glass-input" type="text" value="Mod" required />
+              <label>Kategori (Game / APK)</label>
+              <select id="gCategory" class="glass-input" required>
+                <option value="Game">Game</option>
+                <option value="APK">APK</option>
+              </select>
             </div>
             <div class="field-group">
               <label>URL Gambar Cover</label>
@@ -679,13 +695,13 @@
             </div>
             <div class="field-group">
               <label>Deskripsi Singkat</label>
-              <textarea id="gDesc" class="glass-input" placeholder="Keterangan versi, ukuran, fitur mod..."></textarea>
+              <textarea id="gDesc" class="glass-input" placeholder="Keterangan versi, ukuran, atau catatan..."></textarea>
             </div>
-            <button class="btn-primary" type="submit">Simpan Game ke Katalog</button>
+            <button class="btn-primary" type="submit">Simpan ke Katalog</button>
           </form>
 
           <div style="margin-top: 16px;">
-            <label style="font-size: 0.8rem; color: var(--text-muted); display:block; margin-bottom:8px;">Daftar Game Aktif</label>
+            <label style="font-size: 0.8rem; color: var(--text-muted); display:block; margin-bottom:8px;">Daftar Item Aktif</label>
             <div id="adminGameList"></div>
           </div>
         </div>
@@ -717,27 +733,29 @@
       measurementId: "G-ZHKZDHFCKF"
     };
 
-    const ADMIN_PIN = "1234";
-    const STORAGE_GAMES = "yttaa_catalog_games_v1";
-    const STORAGE_REQUESTS = "yttaa_catalog_requests_v1";
-    const STORAGE_BUGS = "yttaa_catalog_bugs_v1";
+    const ADMIN_USER = "kiyan";
+    const ADMIN_PASS = "Garuda32";
+
+    const STORAGE_GAMES = "yttaa_catalog_games_v2";
+    const STORAGE_REQUESTS = "yttaa_catalog_requests_v2";
+    const STORAGE_BUGS = "yttaa_catalog_bugs_v2";
 
     const DEFAULT_GAMES = [
       {
         id: 1,
         title: "Extreme Car Driving Simulator",
-        category: "Mod",
+        category: "Game",
         image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80",
         url: "https://www.mediafire.com/",
-        desc: "Simulasi balap & berkendara bebas dunia terbuka dengan fitur Mod lengkap."
+        desc: "Simulasi balap & berkendara bebas dunia terbuka."
       },
       {
         id: 2,
-        title: "Shadow Ninja Offline RPG",
-        category: "Offline",
+        title: "YTTAA Catalog APK",
+        category: "APK",
         image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80",
-        url: "https://www.mediafire.com/",
-        desc: "Game aksi pertarungan gaya anime yang ringan dimainkan tanpa koneksi internet."
+        url: "https://github.com/kiyan321-creator/yttaa-apk",
+        desc: "Aplikasi Android katalog game & utilitas Yttaa."
       }
     ];
 
@@ -809,10 +827,22 @@
       }
     }
 
+    function normalizeCategory(cat) {
+      const lower = String(cat || "").toLowerCase().trim();
+      if (lower === "apk") return "APK";
+      return "Game";
+    }
+
     function setCategory(cat, btn) {
       activeCategory = cat;
       document.querySelectorAll("#filterBar .chip").forEach(c => c.classList.remove("active"));
       if (btn) btn.classList.add("active");
+
+      const titleEl = document.getElementById("catalogTitle");
+      if (cat === "ALL") titleEl.textContent = "Semua Item";
+      else if (cat === "Game") titleEl.textContent = "Daftar Game";
+      else titleEl.textContent = "Daftar APK";
+
       renderGames();
     }
 
@@ -827,11 +857,12 @@
     function renderGames() {
       const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const filtered = cachedGames.filter(g => {
-        const matchCat = activeCategory === "ALL" || (g.category || "").toLowerCase() === activeCategory.toLowerCase();
+        const itemCat = normalizeCategory(g.category);
+        const matchCat = activeCategory === "ALL" || itemCat === activeCategory;
         const matchQuery = !query
           || (g.title || "").toLowerCase().includes(query)
           || (g.desc || "").toLowerCase().includes(query)
-          || (g.category || "").toLowerCase().includes(query);
+          || itemCat.toLowerCase().includes(query);
         return matchCat && matchQuery;
       });
 
@@ -839,24 +870,27 @@
       const grid = document.getElementById("gameGrid");
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="liquid-glass" style="padding:18px;border-radius:18px;color:var(--text-muted);grid-column:1/-1;text-align:center;">Tidak ada game yang cocok dengan pencarian.</div>`;
+        grid.innerHTML = `<div class="liquid-glass" style="padding:18px;border-radius:18px;color:var(--text-muted);grid-column:1/-1;text-align:center;">Tidak ada item yang cocok.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(g => `
-        <article class="game-card">
-          <img class="game-thumb" src="${escapeHtml(g.image || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80')}" alt="${escapeHtml(g.title)}" />
-          <div class="game-body">
-            <span class="game-tag">${escapeHtml(g.category || 'Game')}</span>
-            <h3 class="game-title">${escapeHtml(g.title)}</h3>
-            <p class="game-desc">${escapeHtml(g.desc || '')}</p>
-            <div class="card-actions">
-              <a class="btn-download" href="${escapeHtml(g.url)}" target="_blank" rel="noopener">⬇ Unduh</a>
-              <button class="btn-report-mini" type="button" title="Laporkan bug pada game ini" onclick="openBugModal('${escapeHtml(g.title)}')">🐞</button>
+      grid.innerHTML = filtered.map(g => {
+        const catLabel = normalizeCategory(g.category);
+        return `
+          <article class="game-card">
+            <img class="game-thumb" src="${escapeHtml(g.image || 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80')}" alt="${escapeHtml(g.title)}" />
+            <div class="game-body">
+              <span class="game-tag">${escapeHtml(catLabel)}</span>
+              <h3 class="game-title">${escapeHtml(g.title)}</h3>
+              <p class="game-desc">${escapeHtml(g.desc || '')}</p>
+              <div class="card-actions">
+                <a class="btn-download" href="${escapeHtml(g.url)}" target="_blank" rel="noopener">⬇ Unduh</a>
+                <button class="btn-report-mini" type="button" title="Laporkan bug" onclick="openBugModal('${escapeHtml(g.title)}')">🐞</button>
+              </div>
             </div>
-          </div>
-        </article>
-      `).join("");
+          </article>
+        `;
+      }).join("");
     }
 
     function openModal(id) {
@@ -933,14 +967,15 @@
     }
 
     function verifyAdmin() {
-      const pin = document.getElementById("adminPinInput").value;
-      if (pin === ADMIN_PIN) {
+      const user = (document.getElementById("adminUserInput").value || "").trim();
+      const pass = document.getElementById("adminPassInput").value || "";
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
         isAdminUnlocked = true;
         document.getElementById("adminLoginBox").classList.add("hidden");
         document.getElementById("adminDashboard").classList.remove("hidden");
         renderAdminInbox();
       } else {
-        alert("PIN Admin salah!");
+        alert("Username atau Password Admin salah!");
       }
     }
 
@@ -958,7 +993,7 @@
       const newGame = {
         id: Date.now(),
         title: document.getElementById("gTitle").value.trim(),
-        category: document.getElementById("gCategory").value.trim() || "Mod",
+        category: normalizeCategory(document.getElementById("gCategory").value),
         image: document.getElementById("gImage").value.trim(),
         url: document.getElementById("gUrl").value.trim(),
         desc: document.getElementById("gDesc").value.trim()
@@ -973,10 +1008,10 @@
       }
 
       e.target.reset();
-      document.getElementById("gCategory").value = "Mod";
+      document.getElementById("gCategory").value = "Game";
       renderGames();
       renderAdminInbox();
-      alert("Game berhasil disimpan ke katalog!");
+      alert("Item berhasil disimpan ke katalog!");
     }
 
     async function deleteGame(id) {
@@ -1021,10 +1056,10 @@
               <strong>${escapeHtml(g.title)}</strong>
               <button class="btn-sm danger" type="button" onclick="deleteGame(${g.id})">Hapus</button>
             </div>
-            <small>${escapeHtml(g.category)} • ${escapeHtml(g.url)}</small>
+            <small>${escapeHtml(normalizeCategory(g.category))} • ${escapeHtml(g.url)}</small>
           </div>
         `).join("")
-        : `<p style="color:var(--text-muted);font-size:0.82rem;">Belum ada game.</p>`;
+        : `<p style="color:var(--text-muted);font-size:0.82rem;">Belum ada item.</p>`;
 
       document.getElementById("adminRequestList").innerHTML = cachedRequests.length
         ? cachedRequests.map(r => `
@@ -1037,7 +1072,7 @@
             <small>${escapeHtml(r.time)}</small>
           </div>
         `).join("")
-        : `<p style="color:var(--text-muted);font-size:0.82rem;">Belum ada request game masuk.</p>`;
+        : `<p style="color:var(--text-muted);font-size:0.82rem;">Belum ada request masuk.</p>`;
 
       document.getElementById("adminBugList").innerHTML = cachedBugs.length
         ? cachedBugs.map(b => `
