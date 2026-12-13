@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#090b14" />
-  <title>YTTAA Hub — Katalog Game & Aplikasi</title>
+  <title>YTTAA Hub — Katalog Game, Aplikasi & Toko Digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -19,6 +19,7 @@
       --primary-glow: rgba(124, 108, 240, 0.36);
       --accent: #00cec9;
       --pink: #fd79a8;
+      --gold: #feca57;
       --text: #f5f7ff;
       --muted: #9aa4c2;
       --success: #00b894;
@@ -109,10 +110,10 @@
 
     .container { max-width: 760px; margin: 0 auto; padding: 16px; }
 
-    /* Bilah Menu Pintas */
+    /* Bilah Menu Pintas (3 Kolom) */
     .hub-strip {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 18px;
     }
@@ -123,7 +124,7 @@
       border: 1px solid var(--glass-border);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-shine);
       border-radius: 16px;
-      padding: 12px 10px;
+      padding: 12px 8px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.2s, background 0.2s;
@@ -137,7 +138,7 @@
       border-color: rgba(0, 206, 201, 0.55);
     }
     .hub-icon { font-size: 20px; margin-bottom: 4px; display: block; }
-    .hub-label { font-size: 12px; font-weight: 700; display: block; }
+    .hub-label { font-size: 11px; font-weight: 700; display: block; }
 
     /* Hero Spotlight */
     .hero-card {
@@ -266,7 +267,7 @@
     .sec-title { font-size: 15px; font-weight: 800; }
     .sec-count { font-size: 12px; color: var(--muted); }
 
-    /* Game Grid */
+    /* Grid Katalog & Toko */
     .game-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -317,6 +318,18 @@
       border-radius: 8px;
       text-transform: uppercase;
     }
+    .card-price-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, rgba(0, 184, 148, 0.92), rgba(0, 206, 201, 0.92));
+      color: #051614;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
     .card-body {
       padding: 12px;
       flex: 1;
@@ -358,6 +371,19 @@
       text-align: center;
       text-decoration: none;
     }
+    .btn-order {
+      flex: 1;
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      color: #051614;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
     .btn-info {
       background: var(--surface-2);
       border: 1px solid var(--glass-border);
@@ -386,6 +412,52 @@
     }
     .btn-edit { background: rgba(0, 206, 201, 0.18); color: var(--accent); }
     .btn-del { background: rgba(255, 118, 117, 0.18); color: var(--danger); }
+
+    /* Banner Info Toko */
+    .store-banner {
+      background: linear-gradient(135deg, rgba(0, 184, 148, 0.16), rgba(124, 108, 240, 0.2));
+      border: 1px solid rgba(0, 206, 201, 0.35);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .store-banner h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .store-banner p {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+
+    /* Paket Harga di Modal Produk */
+    .pkg-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pkg-item {
+      background: rgba(9, 11, 20, 0.72);
+      border: 1px solid var(--glass-border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .pkg-item.selected {
+      border-color: var(--accent);
+      background: rgba(0, 206, 201, 0.16);
+    }
+    .pkg-name { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .pkg-price { font-size: 13px; color: var(--accent); font-weight: 800; margin-top: 2px; }
 
     /* Modal Liquid Glass */
     .modal-backdrop {
@@ -493,6 +565,18 @@
       cursor: pointer;
       margin-top: 4px;
     }
+    .btn-wa-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #051614;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
 
     .admin-subtabs {
       display: flex;
@@ -588,7 +672,7 @@
       <div class="brand-logo">Y</div>
       <div>
         <div class="brand-title">YTTAA HUB</div>
-        <div class="brand-sub">Katalog Game &amp; Aplikasi</div>
+        <div class="brand-sub" id="topbarSub">Katalog Game &amp; Aplikasi</div>
       </div>
     </div>
     <div class="top-actions">
@@ -601,9 +685,13 @@
   <main class="container">
     <!-- Navigasi Pintas -->
     <nav class="hub-strip">
-      <div class="hub-item active" onclick="bukaFiturWeb('game')">
+      <div class="hub-item active" id="navGame" onclick="bukaFiturWeb('game')">
         <span class="hub-icon">🎮</span>
         <span class="hub-label">Katalog Game</span>
+      </div>
+      <div class="hub-item" id="navToko" onclick="bukaFiturWeb('toko')">
+        <span class="hub-icon">🛒</span>
+        <span class="hub-label">Toko Digital</span>
       </div>
       <div class="hub-item" onclick="bukaModalBug('')">
         <span class="hub-icon">🐞</span>
@@ -611,37 +699,69 @@
       </div>
     </nav>
 
-    <!-- Hero Spotlight -->
-    <section class="hero-card" id="heroSection" style="display:none;">
-      <img class="hero-bg" id="heroImg" src="" alt="Featured" />
-      <div class="hero-overlay">
-        <span class="hero-badge">✦ Pilihan Terbaru</span>
-        <h2 class="hero-title" id="heroTitle">Memuat...</h2>
-        <p class="hero-desc" id="heroDesc"></p>
-        <button class="hero-cta" id="heroBtn">⬇ Unduh Sekarang</button>
+    <!-- ===================================== -->
+    <!-- SECTION 1: KATALOG GAME & APLIKASI    -->
+    <!-- ===================================== -->
+    <div id="viewKatalog">
+      <!-- Hero Spotlight -->
+      <section class="hero-card" id="heroSection" style="display:none;">
+        <img class="hero-bg" id="heroImg" src="" alt="Featured" />
+        <div class="hero-overlay">
+          <span class="hero-badge">✦ Pilihan Terbaru</span>
+          <h2 class="hero-title" id="heroTitle">Memuat...</h2>
+          <p class="hero-desc" id="heroDesc"></p>
+          <button class="hero-cta" id="heroBtn">⬇ Unduh Sekarang</button>
+        </div>
+      </section>
+
+      <!-- Pencarian & Filter -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari judul game atau aplikasi..." oninput="renderKatalog()" />
       </div>
-    </section>
 
-    <!-- Pencarian & Filter -->
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Cari judul game atau aplikasi..." oninput="renderKatalog()" />
+      <div class="filter-row" id="filterRow">
+        <button class="chip active" data-cat="all" onclick="pilihKategori('all', this)">Semua</button>
+        <button class="chip" data-cat="game" onclick="pilihKategori('game', this)">🎮 Game</button>
+        <button class="chip" data-cat="app" onclick="pilihKategori('app', this)">📱 Aplikasi</button>
+      </div>
+
+      <!-- Daftar Katalog -->
+      <div class="sec-head">
+        <span class="sec-title" id="secTitle">Semua Koleksi</span>
+        <span class="sec-count" id="secCount">0 item</span>
+      </div>
+
+      <div class="game-grid" id="gameGrid">
+        <div class="empty-state">⏳ Memuat katalog dari server YTTAA...</div>
+      </div>
     </div>
 
-    <div class="filter-row" id="filterRow">
-      <button class="chip active" data-cat="all" onclick="pilihKategori('all', this)">Semua</button>
-      <button class="chip" data-cat="game" onclick="pilihKategori('game', this)">🎮 Game</button>
-      <button class="chip" data-cat="app" onclick="pilihKategori('app', this)">📱 Aplikasi</button>
-    </div>
+    <!-- ===================================== -->
+    <!-- SECTION 2: TOKO PRODUK DIGITAL        -->
+    <!-- ===================================== -->
+    <div id="viewToko" class="hidden">
+      <div class="store-banner">
+        <div>
+          <h2>🛒 YTTAA Digital Store</h2>
+          <p>Produk digital, APK VIP, tools &amp; akses premium. Proses cepat langsung via WhatsApp Admin.</p>
+        </div>
+        <span style="font-size:28px;">💎</span>
+      </div>
 
-    <!-- Daftar Katalog -->
-    <div class="sec-head">
-      <span class="sec-title" id="secTitle">Semua Koleksi</span>
-      <span class="sec-count" id="secCount">0 item</span>
-    </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchProdukInput" placeholder="Cari produk digital, APK VIP, tools..." oninput="renderToko()" />
+      </div>
 
-    <div class="game-grid" id="gameGrid">
-      <div class="empty-state">⏳ Memuat katalog dari server YTTAA...</div>
+      <div class="sec-head">
+        <span class="sec-title">Etalase Produk Digital</span>
+        <span class="sec-count" id="storeCount">0 produk</span>
+      </div>
+
+      <div class="game-grid" id="storeGrid">
+        <div class="empty-state">⏳ Memuat etalase toko...</div>
+      </div>
     </div>
   </main>
 
@@ -659,6 +779,29 @@
       </div>
       <p id="detDesc" style="font-size:13px;color:#cbd5e1;line-height:1.6;margin-bottom:16px;white-space:pre-line;"></p>
       <button class="btn-submit" id="detDlBtn">⬇ Download File</button>
+    </div>
+  </div>
+
+  <!-- Modal Detail & Order Produk Toko -->
+  <div class="modal-backdrop" id="modalDetailProduk">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="prodDetTitle">Detail Produk</h3>
+        <button class="close-modal" onclick="tutupModal('modalDetailProduk')">✕</button>
+      </div>
+      <img id="prodDetImg" src="" alt="Produk" style="width:100%;border-radius:12px;margin-bottom:12px;max-height:190px;object-fit:cover;background:#1c2233;" />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span id="prodDetBadge" style="background:rgba(0,184,148,0.2);color:var(--accent);font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;">PRODUK DIGITAL</span>
+        <span id="prodDetStartPrice" style="font-size:13px;font-weight:800;color:var(--gold);"></span>
+      </div>
+
+      <div id="prodPkgSection" style="margin-bottom:12px;display:none;">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">Pilih Paket Harga:</div>
+        <div class="pkg-list" id="prodPkgList"></div>
+      </div>
+
+      <p id="prodDetDesc" style="font-size:12.5px;color:#cbd5e1;line-height:1.6;margin-bottom:16px;white-space:pre-line;"></p>
+      <button class="btn-wa-submit" id="prodOrderWaBtn">💬 Order via WhatsApp</button>
     </div>
   </div>
 
@@ -737,10 +880,18 @@
   <div class="modal-backdrop" id="modalAdminPanel">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 id="formAdminTitle">➕ Tambah / Edit Game</h3>
+        <h3 id="formAdminTitle">⚙ Dashboard Admin YTTAA</h3>
         <button class="close-modal" onclick="tutupModal('modalAdminPanel')">✕</button>
       </div>
-      <form onsubmit="simpanGameAdmin(event)">
+
+      <!-- Pilih Mode Form Admin: Katalog vs Produk Toko -->
+      <div class="admin-subtabs" style="margin-bottom:14px;">
+        <button type="button" class="admin-subtab active" id="modeFormGame" onclick="gantiModeFormAdmin('game')">🎮 Katalog Game/App</button>
+        <button type="button" class="admin-subtab" id="modeFormProduk" onclick="gantiModeFormAdmin('produk')">🛒 Produk Toko</button>
+      </div>
+
+      <!-- FORM 1: TAMBAH / EDIT GAME -->
+      <form id="formGameAdmin" onsubmit="simpanGameAdmin(event)">
         <input type="hidden" id="editGameId" />
         <div class="form-group">
           <label>Judul Game / Aplikasi</label>
@@ -757,10 +908,10 @@
           <label>Foto / Cover Game (Pilih dari Galeri atau Tempel URL)</label>
           <label class="upload-zone">
             🖼️ Pilih Foto dari Folder / Galeri HP
-            <input type="file" id="inImageFile" accept="image/*" onchange="prosesFotoLokal(this)" style="display:none;" />
+            <input type="file" id="inImageFile" accept="image/*" onchange="prosesFotoLokal(this, 'inImage', 'imgPreviewAdmin')" style="display:none;" />
           </label>
           <img id="imgPreviewAdmin" class="img-preview-box" alt="Preview Cover" />
-          <input type="text" id="inImage" required placeholder="Atau tempel link gambar https://..." oninput="updatePreviewDariUrl(this.value)" />
+          <input type="text" id="inImage" required placeholder="Atau tempel link gambar https://..." oninput="updatePreviewDariUrl(this.value, 'imgPreviewAdmin')" />
         </div>
         <div class="form-group">
           <label>URL Link Download</label>
@@ -771,6 +922,41 @@
           <textarea id="inDescription" required placeholder="Contoh: Ukuran 450 MB • Genre Action RPG • Offline"></textarea>
         </div>
         <button type="submit" class="btn-submit" id="btnSimpanGame">Simpan ke Katalog</button>
+      </form>
+
+      <!-- FORM 2: TAMBAH / EDIT PRODUK TOKO DIGITAL -->
+      <form id="formProdukAdmin" class="hidden" onsubmit="simpanProdukAdmin(event)">
+        <input type="hidden" id="editProdukId" />
+        <div class="form-group">
+          <label>Nama Produk Digital *</label>
+          <input type="text" id="prodTitle" required placeholder="Contoh: APK Syam VIP / Panel Pterodactyl" />
+        </div>
+        <div class="form-group">
+          <label>Label / Kategori Produk</label>
+          <input type="text" id="prodTag" placeholder="Contoh: APK VIP / Tools / Akun" value="PRODUK DIGITAL" />
+        </div>
+        <div class="form-group">
+          <label>Harga Utama / Mulai Dari *</label>
+          <input type="text" id="prodPrice" required placeholder="Contoh: Mulai 5K atau Rp 50.000" />
+        </div>
+        <div class="form-group">
+          <label>Daftar Paket Harga (Opsional — Pisahkan tiap paket dengan baris baru)</label>
+          <textarea id="prodPackages" placeholder="1 Hari : 5K&#10;7 Hari : 15K&#10;1 Bulan : 30K&#10;Permanent : 50K"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Foto / Banner Produk *</label>
+          <label class="upload-zone">
+            🖼️ Pilih Foto Produk dari Galeri HP
+            <input type="file" id="prodImageFile" accept="image/*" onchange="prosesFotoLokal(this, 'prodImage', 'imgPreviewProdukAdmin')" style="display:none;" />
+          </label>
+          <img id="imgPreviewProdukAdmin" class="img-preview-box" alt="Preview Produk" />
+          <input type="text" id="prodImage" required placeholder="Atau tempel link gambar https://..." oninput="updatePreviewDariUrl(this.value, 'imgPreviewProdukAdmin')" />
+        </div>
+        <div class="form-group">
+          <label>Deskripsi &amp; Benefit Produk *</label>
+          <textarea id="prodDescription" required placeholder="Jelaskan fitur, benefit, dan ketentuan produk..."></textarea>
+        </div>
+        <button type="submit" class="btn-wa-submit" id="btnSimpanProduk">Simpan ke Toko Digital</button>
       </form>
 
       <!-- Daftar Request & Laporan Bug Masuk untuk Admin -->
@@ -818,9 +1004,12 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
 
+    const WA_ADMIN = "6283196940633";
     let semuaData = [];
+    let semuaProduk = [];
     let kategoriAktif = 'all';
     let isAdmin = false;
+    let paketTerpilih = "";
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80";
 
     window.tampilToast = function(msg) {
@@ -838,10 +1027,28 @@
       bukaModal('modalBug');
     };
 
+    // --- Navigasi Antar Tab Utama (Katalog Game vs Toko Digital) ---
     window.bukaFiturWeb = function(fitur) {
-      if (fitur === 'game') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      const viewKatalog = document.getElementById('viewKatalog');
+      const viewToko = document.getElementById('viewToko');
+      const navGame = document.getElementById('navGame');
+      const navToko = document.getElementById('navToko');
+      const sub = document.getElementById('topbarSub');
+
+      if (fitur === 'toko') {
+        viewKatalog.classList.add('hidden');
+        viewToko.classList.remove('hidden');
+        navGame.classList.remove('active');
+        navToko.classList.add('active');
+        sub.textContent = 'Toko Produk Digital YTTAA';
+      } else {
+        viewToko.classList.add('hidden');
+        viewKatalog.classList.remove('hidden');
+        navToko.classList.remove('active');
+        navGame.classList.add('active');
+        sub.textContent = 'Katalog Game & Aplikasi';
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     // --- Proses Unduh Game di Web ---
@@ -857,8 +1064,8 @@
       }
     };
 
-    // --- Kompresi Foto Lokal untuk Admin ---
-    window.prosesFotoLokal = function(input) {
+    // --- Kompresi Foto Lokal untuk Admin (Bisa untuk Game & Produk) ---
+    window.prosesFotoLokal = function(input, targetInputId, targetPreviewId) {
       const file = input.files && input.files[0];
       if (!file) return;
       tampilToast('Memproses gambar...');
@@ -874,8 +1081,8 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-          document.getElementById('inImage').value = compressedDataUrl;
-          const prev = document.getElementById('imgPreviewAdmin');
+          document.getElementById(targetInputId).value = compressedDataUrl;
+          const prev = document.getElementById(targetPreviewId);
           prev.src = compressedDataUrl;
           prev.style.display = 'block';
           tampilToast('Foto siap disimpan!');
@@ -885,8 +1092,8 @@
       reader.readAsDataURL(file);
     };
 
-    window.updatePreviewDariUrl = function(val) {
-      const prev = document.getElementById('imgPreviewAdmin');
+    window.updatePreviewDariUrl = function(val, targetPreviewId) {
+      const prev = document.getElementById(targetPreviewId);
       if (val && (val.startsWith('http') || val.startsWith('data:image'))) {
         prev.src = val;
         prev.style.display = 'block';
@@ -895,7 +1102,9 @@
       }
     };
 
-    // --- Pantau Koleksi Firestore "games" ---
+    // ==========================================
+    // 1. KOLEKSI FIRESTORE "games"
+    // ==========================================
     onSnapshot(collection(db, "games"), (snapshot) => {
       semuaData = [];
       snapshot.forEach((d) => {
@@ -993,6 +1202,118 @@
       bukaModal('modalDetail');
     };
 
+    // ==========================================
+    // 2. KOLEKSI FIRESTORE "products" (TOKO)
+    // ==========================================
+    onSnapshot(collection(db, "products"), (snapshot) => {
+      semuaProduk = [];
+      snapshot.forEach((d) => {
+        semuaProduk.push({ id: d.id, ...d.data() });
+      });
+      renderToko();
+    }, (err) => {
+      document.getElementById('storeGrid').innerHTML = `<div class="empty-state">Periksa aturan Firestore untuk koleksi 'products': ${err.message}</div>`;
+    });
+
+    window.renderToko = function() {
+      const grid = document.getElementById('storeGrid');
+      const q = document.getElementById('searchProdukInput').value.toLowerCase().trim();
+
+      const hasil = semuaProduk.filter(item => {
+        return !q ||
+          (item.title || '').toLowerCase().includes(q) ||
+          (item.description || '').toLowerCase().includes(q) ||
+          (item.tag || '').toLowerCase().includes(q);
+      });
+
+      document.getElementById('storeCount').textContent = `${hasil.length} produk`;
+
+      if (!hasil.length) {
+        grid.innerHTML = `<div class="empty-state">Belum ada produk digital di etalase saat ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = hasil.map(item => {
+        const imgUrl = item.image || FALLBACK_IMG;
+        const tag = (item.tag || 'DIGITAL').toUpperCase();
+        const price = item.price || 'Hubungi Admin';
+
+        return `
+          <article class="game-card">
+            <div class="card-thumb-wrap" onclick="bukaDetailProduk('${item.id}')">
+              <img class="card-thumb" src="${imgUrl}" onerror="this.src='${FALLBACK_IMG}'" alt="${item.title}" loading="lazy" />
+              <span class="card-tag">${tag}</span>
+              <span class="card-price-badge">${price}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${item.title || 'Produk Digital'}</h3>
+              <p class="card-desc">${item.description || 'Klik detail untuk melihat daftar paket & benefit.'}</p>
+              <div class="card-actions">
+                <button class="btn-order" onclick="bukaDetailProduk('${item.id}')">🛒 Order</button>
+                <button class="btn-info" onclick="bukaDetailProduk('${item.id}')">ℹ</button>
+              </div>
+              ${isAdmin ? `
+                <div class="admin-row">
+                  <button class="btn-edit" onclick="siapkanEditProduk('${item.id}')">✏ Edit</button>
+                  <button class="btn-del" onclick="hapusProduk('${item.id}')">🗑 Hapus</button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    window.bukaDetailProduk = function(id) {
+      const item = semuaProduk.find(p => p.id === id);
+      if (!item) return;
+
+      document.getElementById('prodDetTitle').textContent = item.title || 'Detail Produk';
+      document.getElementById('prodDetImg').src = item.image || FALLBACK_IMG;
+      document.getElementById('prodDetBadge').textContent = (item.tag || 'PRODUK DIGITAL').toUpperCase();
+      document.getElementById('prodDetStartPrice').textContent = item.price || '';
+      document.getElementById('prodDetDesc').textContent = item.description || '-';
+
+      const pkgSection = document.getElementById('prodPkgSection');
+      const pkgList = document.getElementById('prodPkgList');
+      paketTerpilih = "";
+
+      const rawLines = (item.packages || '').split('\n').map(l => l.trim()).filter(Boolean);
+      if (rawLines.length > 0) {
+        pkgSection.style.display = 'block';
+        pkgList.innerHTML = rawLines.map((line, idx) => {
+          const parts = line.split(':');
+          const namaPaket = parts[0] ? parts[0].trim() : line;
+          const hargaPaket = parts[1] ? parts.slice(1).join(':').trim() : '';
+          if (idx === 0) paketTerpilih = line;
+          return `
+            <div class="pkg-item ${idx === 0 ? 'selected' : ''}" onclick="pilihPaketProduk(this, '${line.replace(/'/g, "\\'")}')">
+              <div class="pkg-name">${namaPaket}</div>
+              ${hargaPaket ? `<div class="pkg-price">${hargaPaket}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      } else {
+        pkgSection.style.display = 'none';
+        pkgList.innerHTML = '';
+      }
+
+      document.getElementById('prodOrderWaBtn').onclick = () => {
+        const teksPaket = paketTerpilih ? `\n• Paket: *${paketTerpilih}*` : `\n• Harga: *${item.price || '-'}*`;
+        const pesan = `Halo Kiyan, saya mau order produk dari YTTAA Store:\n\n• Produk: *${item.title}*${teksPaket}\n\nMohon info pembayarannya ya.`;
+        const waUrl = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(pesan)}`;
+        window.open(waUrl, '_blank', 'noopener');
+      };
+
+      bukaModal('modalDetailProduk');
+    };
+
+    window.pilihPaketProduk = function(el, nilaiPaket) {
+      document.querySelectorAll('#prodPkgList .pkg-item').forEach(p => p.classList.remove('selected'));
+      el.classList.add('selected');
+      paketTerpilih = nilaiPaket;
+    };
+
     // --- Fitur Request Pengguna ke Firestore ---
     window.kirimRequest = async function(e) {
       e.preventDefault();
@@ -1059,7 +1380,9 @@
       }
     };
 
-    // --- Autentikasi & Panel Admin ---
+    // ==========================================
+    // 3. AUTENTIKASI & PANEL ADMIN
+    // ==========================================
     onAuthStateChanged(auth, (user) => {
       isAdmin = !!user;
       const btn = document.getElementById('btnAdminToggle');
@@ -1073,11 +1396,14 @@
         btn.classList.remove('admin-active');
       }
       renderKatalog();
+      renderToko();
     });
 
     window.klikTombolAdmin = function() {
       if (isAdmin) {
         resetFormAdmin();
+        resetFormProdukAdmin();
+        gantiModeFormAdmin('game');
         bukaModal('modalAdminPanel');
       } else {
         bukaModal('modalLogin');
@@ -1095,6 +1421,7 @@
         await signInWithEmailAndPassword(auth, user, pass);
         tutupModal('modalLogin');
         resetFormAdmin();
+        resetFormProdukAdmin();
         bukaModal('modalAdminPanel');
         tampilToast('Selamat datang, Admin!');
       } catch (err) {
@@ -1108,6 +1435,14 @@
       tampilToast('Berhasil keluar dari mode Admin');
     };
 
+    window.gantiModeFormAdmin = function(mode) {
+      const isGame = mode === 'game';
+      document.getElementById('modeFormGame').classList.toggle('active', isGame);
+      document.getElementById('modeFormProduk').classList.toggle('active', !isGame);
+      document.getElementById('formGameAdmin').classList.toggle('hidden', !isGame);
+      document.getElementById('formProdukAdmin').classList.toggle('hidden', isGame);
+    };
+
     window.gantiTabAdmin = function(tab) {
       const isReq = tab === 'req';
       document.getElementById('tabAdminReq').classList.toggle('active', isReq);
@@ -1116,8 +1451,8 @@
       document.getElementById('listBugAdmin').classList.toggle('hidden', isReq);
     };
 
+    // --- CRUD Katalog Game ---
     function resetFormAdmin() {
-      document.getElementById('formAdminTitle').textContent = '➕ Tambah Game / App Baru';
       document.getElementById('editGameId').value = '';
       document.getElementById('inTitle').value = '';
       document.getElementById('inCategory').value = 'game';
@@ -1131,13 +1466,13 @@
     window.siapkanEdit = function(id) {
       const item = semuaData.find(g => g.id === id);
       if (!item) return;
-      document.getElementById('formAdminTitle').textContent = '✏ Edit Game / App';
+      gantiModeFormAdmin('game');
       document.getElementById('editGameId').value = item.id;
       document.getElementById('inTitle').value = item.title || '';
       document.getElementById('inCategory').value = item.category || 'game';
       document.getElementById('inImage').value = item.image || '';
       document.getElementById('inImageFile').value = '';
-      updatePreviewDariUrl(item.image || '');
+      updatePreviewDariUrl(item.image || '', 'imgPreviewAdmin');
       document.getElementById('inDownloadUrl').value = item.downloadUrl || '';
       document.getElementById('inDescription').value = item.description || '';
       bukaModal('modalAdminPanel');
@@ -1156,7 +1491,7 @@
       try {
         if (id) {
           await updateDoc(doc(db, "games", id), payload);
-          tampilToast('Data berhasil diperbarui!');
+          tampilToast('Data katalog berhasil diperbarui!');
         } else {
           payload.createdAt = serverTimestamp();
           await addDoc(collection(db, "games"), payload);
@@ -1176,6 +1511,72 @@
         tampilToast('Berhasil dihapus');
       } catch (err) {
         tampilToast('Gagal menghapus: ' + err.message);
+      }
+    };
+
+    // --- CRUD Produk Toko Digital ---
+    function resetFormProdukAdmin() {
+      document.getElementById('editProdukId').value = '';
+      document.getElementById('prodTitle').value = '';
+      document.getElementById('prodTag').value = 'PRODUK DIGITAL';
+      document.getElementById('prodPrice').value = '';
+      document.getElementById('prodPackages').value = '';
+      document.getElementById('prodImage').value = '';
+      document.getElementById('prodImageFile').value = '';
+      document.getElementById('imgPreviewProdukAdmin').style.display = 'none';
+      document.getElementById('prodDescription').value = '';
+    }
+
+    window.siapkanEditProduk = function(id) {
+      const item = semuaProduk.find(p => p.id === id);
+      if (!item) return;
+      gantiModeFormAdmin('produk');
+      document.getElementById('editProdukId').value = item.id;
+      document.getElementById('prodTitle').value = item.title || '';
+      document.getElementById('prodTag').value = item.tag || 'PRODUK DIGITAL';
+      document.getElementById('prodPrice').value = item.price || '';
+      document.getElementById('prodPackages').value = item.packages || '';
+      document.getElementById('prodImage').value = item.image || '';
+      document.getElementById('prodImageFile').value = '';
+      updatePreviewDariUrl(item.image || '', 'imgPreviewProdukAdmin');
+      document.getElementById('prodDescription').value = item.description || '';
+      bukaModal('modalAdminPanel');
+    };
+
+    window.simpanProdukAdmin = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('editProdukId').value;
+      const payload = {
+        title: document.getElementById('prodTitle').value.trim(),
+        tag: document.getElementById('prodTag').value.trim() || 'PRODUK DIGITAL',
+        price: document.getElementById('prodPrice').value.trim(),
+        packages: document.getElementById('prodPackages').value.trim(),
+        image: document.getElementById('prodImage').value.trim(),
+        description: document.getElementById('prodDescription').value.trim()
+      };
+      try {
+        if (id) {
+          await updateDoc(doc(db, "products", id), payload);
+          tampilToast('Produk toko berhasil diperbarui!');
+        } else {
+          payload.createdAt = serverTimestamp();
+          await addDoc(collection(db, "products"), payload);
+          tampilToast('Produk baru berhasil ditambahkan ke toko!');
+        }
+        tutupModal('modalAdminPanel');
+      } catch (err) {
+        tampilToast('Error: ' + err.message);
+      }
+    };
+
+    window.hapusProduk = async function(id) {
+      const item = semuaProduk.find(p => p.id === id);
+      if (!confirm(`Hapus produk "${item ? item.title : 'ini'}" dari toko?`)) return;
+      try {
+        await deleteDoc(doc(db, "products", id));
+        tampilToast('Produk berhasil dihapus');
+      } catch (err) {
+        tampilToast('Gagal menghapus produk: ' + err.message);
       }
     };
 
