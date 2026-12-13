@@ -100,6 +100,7 @@
       align-items: center;
       gap: 4px;
       transition: transform 0.15s ease, border-color 0.2s, background 0.2s;
+      text-decoration: none;
     }
     .icon-btn:hover { border-color: rgba(253, 121, 168, 0.55); background: rgba(253, 121, 168, 0.14); }
     .icon-btn.admin-active {
@@ -383,6 +384,7 @@
       cursor: pointer;
       text-align: center;
       text-decoration: none;
+      display: inline-block;
     }
     .btn-info {
       background: var(--surface-2);
@@ -424,6 +426,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
     .store-banner h2 {
       font-size: 16px;
@@ -435,6 +438,17 @@
       font-size: 11.5px;
       color: #cbd5e1;
       line-height: 1.4;
+    }
+    .btn-wa-direct {
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      color: #051614;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 9px 13px;
+      border-radius: 11px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 184, 148, 0.3);
     }
 
     /* Paket Harga di Modal Produk */
@@ -566,13 +580,16 @@
       margin-top: 4px;
     }
     .btn-wa-submit {
+      display: block;
       width: 100%;
+      text-align: center;
+      text-decoration: none;
       background: linear-gradient(135deg, #00b894, #00cec9);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #051614;
       padding: 12px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       margin-top: 4px;
@@ -744,9 +761,11 @@
       <div class="store-banner">
         <div>
           <h2>🛒 YTTAA Digital Store</h2>
-          <p>Produk digital, APK VIP, tools &amp; akses premium. Proses cepat langsung via WhatsApp Admin.</p>
+          <p>Produk digital, APK VIP &amp; akses premium. Klik tombol pesan untuk chat langsung ke Kiyan.</p>
         </div>
-        <span style="font-size:28px;">💎</span>
+        <a class="btn-wa-direct" href="https://wa.me/6283196940633?text=Halo%20Kiyan%2C%20saya%20ingin%20bertanya%20soal%20produk%20digital%20di%20YTTAA%20Store." target="_blank" rel="noopener">
+          💬 Chat Kiyan
+        </a>
       </div>
 
       <div class="search-box">
@@ -801,7 +820,9 @@
       </div>
 
       <p id="prodDetDesc" style="font-size:12.5px;color:#cbd5e1;line-height:1.6;margin-bottom:16px;white-space:pre-line;"></p>
-      <button class="btn-wa-submit" id="prodOrderWaBtn">💬 Order via WhatsApp</button>
+      <a class="btn-wa-submit" id="prodOrderWaBtn" href="https://wa.me/6283196940633" target="_blank" rel="noopener">
+        Kirim pesan ke Kiyan di WhatsApp
+      </a>
     </div>
   </div>
 
@@ -929,7 +950,7 @@
         <input type="hidden" id="editProdukId" />
         <div class="form-group">
           <label>Nama Produk Digital *</label>
-          <input type="text" id="prodTitle" required placeholder="Contoh: APK Syam VIP / Panel Pterodactyl" />
+          <input type="text" id="prodTitle" required placeholder="Contoh: APK Syam VIP" />
         </div>
         <div class="form-group">
           <label>Label / Kategori Produk</label>
@@ -937,7 +958,7 @@
         </div>
         <div class="form-group">
           <label>Harga Utama / Mulai Dari *</label>
-          <input type="text" id="prodPrice" required placeholder="Contoh: Mulai 5K atau Rp 50.000" />
+          <input type="text" id="prodPrice" required placeholder="Contoh: Mulai 5K" />
         </div>
         <div class="form-group">
           <label>Daftar Paket Harga (Opsional — Pisahkan tiap paket dengan baris baru)</label>
@@ -1004,11 +1025,12 @@
     const db = getFirestore(app);
     const auth = getAuth(app);
 
-    const WA_ADMIN = "6283196940633";
+    const WA_KIYAN_URL = "https://wa.me/6283196940633";
     let semuaData = [];
     let semuaProduk = [];
     let kategoriAktif = 'all';
     let isAdmin = false;
+    let produkAktifModal = null;
     let paketTerpilih = "";
     const FALLBACK_IMG = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80";
 
@@ -1205,6 +1227,15 @@
     // ==========================================
     // 2. KOLEKSI FIRESTORE "products" (TOKO)
     // ==========================================
+    function buatLinkWaProduk(item, paket = "") {
+      const judul = item.title || "Produk Digital";
+      const detailPaket = paket
+        ? `Paket: *${paket}*`
+        : `Harga: *${item.price || "-"}*`;
+      const teks = `Kirim pesan ke Kiyan di WhatsApp.\nHalo Kiyan, saya mau order:\n• Produk: *${judul}*\n• ${detailPaket}`;
+      return `${WA_KIYAN_URL}?text=${encodeURIComponent(teks)}`;
+    }
+
     onSnapshot(collection(db, "products"), (snapshot) => {
       semuaProduk = [];
       snapshot.forEach((d) => {
@@ -1237,6 +1268,8 @@
         const imgUrl = item.image || FALLBACK_IMG;
         const tag = (item.tag || 'DIGITAL').toUpperCase();
         const price = item.price || 'Hubungi Admin';
+        const firstPkg = (item.packages || '').split('\n').map(l => l.trim()).filter(Boolean)[0] || '';
+        const waHref = buatLinkWaProduk(item, firstPkg);
 
         return `
           <article class="game-card">
@@ -1249,7 +1282,7 @@
               <h3 class="card-title">${item.title || 'Produk Digital'}</h3>
               <p class="card-desc">${item.description || 'Klik detail untuk melihat daftar paket & benefit.'}</p>
               <div class="card-actions">
-                <button class="btn-order" onclick="bukaDetailProduk('${item.id}')">🛒 Order</button>
+                <a class="btn-order" href="${waHref}" target="_blank" rel="noopener">🛒 Pesan</a>
                 <button class="btn-info" onclick="bukaDetailProduk('${item.id}')">ℹ</button>
               </div>
               ${isAdmin ? `
@@ -1264,10 +1297,20 @@
       }).join('');
     };
 
+    function perbaruiTombolWaModalProduk() {
+      const btn = document.getElementById('prodOrderWaBtn');
+      if (!produkAktifModal) {
+        btn.href = WA_KIYAN_URL;
+        return;
+      }
+      btn.href = buatLinkWaProduk(produkAktifModal, paketTerpilih);
+    }
+
     window.bukaDetailProduk = function(id) {
       const item = semuaProduk.find(p => p.id === id);
       if (!item) return;
 
+      produkAktifModal = item;
       document.getElementById('prodDetTitle').textContent = item.title || 'Detail Produk';
       document.getElementById('prodDetImg').src = item.image || FALLBACK_IMG;
       document.getElementById('prodDetBadge').textContent = (item.tag || 'PRODUK DIGITAL').toUpperCase();
@@ -1298,13 +1341,7 @@
         pkgList.innerHTML = '';
       }
 
-      document.getElementById('prodOrderWaBtn').onclick = () => {
-        const teksPaket = paketTerpilih ? `\n• Paket: *${paketTerpilih}*` : `\n• Harga: *${item.price || '-'}*`;
-        const pesan = `Halo Kiyan, saya mau order produk dari YTTAA Store:\n\n• Produk: *${item.title}*${teksPaket}\n\nMohon info pembayarannya ya.`;
-        const waUrl = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(pesan)}`;
-        window.open(waUrl, '_blank', 'noopener');
-      };
-
+      perbaruiTombolWaModalProduk();
       bukaModal('modalDetailProduk');
     };
 
@@ -1312,6 +1349,7 @@
       document.querySelectorAll('#prodPkgList .pkg-item').forEach(p => p.classList.remove('selected'));
       el.classList.add('selected');
       paketTerpilih = nilaiPaket;
+      perbaruiTombolWaModalProduk();
     };
 
     // --- Fitur Request Pengguna ke Firestore ---
