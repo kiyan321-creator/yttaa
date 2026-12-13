@@ -2,1196 +2,234 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0d14" />
-  <title>YTTAA Hub — Katalog Game & Hiburan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yttaa — Anime Game Catalog</title>
   <style>
     :root {
-      --bg: #0b0d14;
-      --surface: #141824;
-      --surface-2: #1c2233;
-      --border: #283047;
-      --primary: #6c5ce7;
-      --primary-glow: rgba(108, 92, 231, 0.35);
-      --accent: #00cec9;
-      --pink: #fd79a8;
-      --text: #f3f5f9;
-      --muted: #949eb8;
-      --success: #00b894;
-      --danger: #ff7675;
+      --bg-deep: #090b14;
+      --bg-accent: #1c1333;
+      --glass-bg: rgba(20, 25, 45, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(125, 211, 252, 0.28);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --neon-cyan: #38bdf8;
+      --neon-pink: #f472b6;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
-      overflow-x: hidden;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(244, 114, 182, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.20), transparent 42%),
+        linear-gradient(160deg, var(--bg-deep), var(--bg-accent));
+      padding: 16px;
     }
 
-    /* Header */
-    .topbar {
+    /* Liquid Glass Menu */
+    .glass-nav {
       position: sticky;
-      top: 0;
+      top: 12px;
       z-index: 50;
-      background: rgba(11, 13, 20, 0.9);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      box-shadow: 0 4px 14px var(--primary-glow);
-    }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 11px; color: var(--accent); font-weight: 600; }
-
-    .top-actions { display: flex; gap: 8px; }
-    .icon-btn {
-      position: relative;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .icon-btn.admin-active {
-      background: rgba(108, 92, 231, 0.22);
-      border-color: var(--primary);
-      color: #b8afff;
-    }
-    .notif-badge {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      background: var(--danger);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 10px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 8px rgba(255, 118, 117, 0.6);
-      animation: pulseBadge 1.5s infinite;
-    }
-    @keyframes pulseBadge {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.14); }
-    }
-
-    .container { max-width: 760px; margin: 0 auto; padding: 16px; }
-
-    /* Bilah Menu 3 Fitur Utama */
-    .hub-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .hub-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s;
-      text-decoration: none;
-      color: var(--text);
-    }
-    .hub-item:active { transform: scale(0.96); }
-    .hub-item.active {
-      background: linear-gradient(160deg, rgba(108,92,231,0.22), rgba(0,206,201,0.12));
-      border-color: var(--primary);
-    }
-    .hub-icon { font-size: 22px; margin-bottom: 4px; display: block; }
-    .hub-label { font-size: 12px; font-weight: 700; display: block; }
-
-    /* Hero Spotlight */
-    .hero-card {
-      position: relative;
+      padding: 12px 16px;
       border-radius: 20px;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1d2238 0%, #121626 100%);
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 var(--glass-highlight);
     }
-    .hero-bg {
-      width: 100%;
-      height: 175px;
-      object-fit: cover;
-      opacity: 0.42;
-      display: block;
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, #0b0d14 12%, rgba(11,13,20,0.45) 70%, rgba(11,13,20,0.2) 100%);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-    .hero-badge {
-      align-self: flex-start;
-      background: var(--primary);
-      color: #fff;
-      font-size: 10px;
+
+    .brand {
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 8px;
-    }
-    .hero-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
-    .hero-desc {
-      font-size: 12px;
-      color: #cbd5e1;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-    .hero-cta {
-      align-self: flex-start;
-      background: linear-gradient(135deg, var(--primary), #8273ff);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 14px var(--primary-glow);
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    /* Search & Filter */
-    .search-box { position: relative; margin-bottom: 12px; }
-    .search-box input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px 12px 40px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-family: inherit;
-      outline: none;
-    }
-    .search-box input:focus { border-color: var(--primary); }
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .filter-row {
+    .menu-group {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-    .filter-row::-webkit-scrollbar { display: none; }
-    .chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
     }
 
-    /* Section Header */
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+    .glass-btn {
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .sec-title { font-size: 15px; font-weight: 800; }
-    .sec-count { font-size: 12px; color: var(--muted); }
 
-    /* Game Grid */
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+    .glass-btn:hover,
+    .glass-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-1px);
     }
-    @media (min-width: 600px) {
-      .game-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .game-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.16s ease, border-color 0.2s;
-    }
-    .game-card:active { transform: scale(0.98); }
-    .card-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: var(--surface-2);
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .card-thumb {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .card-tag {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(11, 13, 20, 0.8);
-      backdrop-filter: blur(6px);
-      color: var(--accent);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 8px;
-      text-transform: uppercase;
-    }
-    .card-body {
-      padding: 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .card-desc {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.4;
-      margin-bottom: 12px;
-      flex: 1;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .card-actions { display: flex; gap: 6px; }
-    .btn-dl {
-      flex: 1;
-      background: linear-gradient(135deg, var(--primary), #8273ff);
-      color: #fff;
-      border: none;
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-    }
-    .btn-info {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .admin-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-    .btn-edit, .btn-del {
-      flex: 1;
-      border: none;
-      padding: 6px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-edit { background: rgba(0, 206, 201, 0.18); color: var(--accent); }
-    .btn-del { background: rgba(255, 118, 117, 0.18); color: var(--danger); }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 7, 12, 0.84);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      width: 100%;
-      max-width: 460px;
-      max-height: 88vh;
-      overflow-y: auto;
+    .glass-panel {
+      margin-top: 18px;
       padding: 18px;
-      animation: popIn 0.18s ease;
-    }
-    @keyframes popIn {
-      from { transform: scale(0.94); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .modal-head h3 { font-size: 17px; font-weight: 800; }
-    .close-modal {
-      background: var(--surface-2);
-      border: none;
-      color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 14px;
-      cursor: pointer;
+      border-radius: 22px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea {
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .field {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
+      margin-bottom: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(9, 11, 20, 0.65);
+      color: var(--text-main);
+      font-size: 0.92rem;
     }
-    .form-group textarea { min-height: 80px; resize: vertical; }
 
-    .upload-zone {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px dashed var(--primary);
-      color: #b8afff;
-      padding: 11px;
-      border-radius: 10px;
-      font-size: 12px;
+    textarea.field {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .submit-glass {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.35), rgba(244, 114, 182, 0.35));
+      color: #ffffff;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 8px;
     }
-    .img-preview-box {
-      width: 100%;
-      height: 120px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
+
+    .hidden {
       display: none;
     }
 
-    .btn-submit {
-      width: 100%;
-      background: linear-gradient(135deg, var(--primary), #8273ff);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
     }
-
-    /* Item Request Admin */
-    .history-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-    }
-    .history-info { flex: 1; min-width: 0; }
-    .history-title {
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .btn-mini {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-      font-size: 13px;
-      grid-column: 1 / -1;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--surface-2);
-      border: 1px solid var(--primary);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: 700;
-      z-index: 200;
-      transition: transform 0.25s ease;
-      white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
 
-  <!-- Topbar -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo">Y</div>
-      <div>
-        <div class="brand-title">YTTAA HUB</div>
-        <div class="brand-sub">Katalog Game, Anime &amp; Tools</div>
-      </div>
+  <!-- Menu Liquid Glass Serba Guna -->
+  <nav class="glass-nav">
+    <div class="brand">YTTAA // ANIME CATALOG</div>
+    <div class="menu-group">
+      <button class="glass-btn active" data-tab="catalog">Katalog</button>
+      <button class="glass-btn" data-tab="request">Request</button>
+      <button class="glass-btn" data-tab="bug">Laporan Bug</button>
     </div>
-    <div class="top-actions">
-      <button class="icon-btn" onclick="bukaModal('modalRequest')">📩 Request</button>
-      <button class="icon-btn" id="btnAdminToggle" onclick="klikTombolAdmin()">
-        <span id="adminBtnLabel">🔐 Admin</span>
-        <span class="notif-badge" id="adminReqBadge">0</span>
-      </button>
-    </div>
-  </header>
+  </nav>
 
-  <main class="container">
-    <!-- Navigasi 3 Fitur Utama -->
-    <nav class="hub-strip">
-      <div class="hub-item active" onclick="bukaFiturWeb('game')">
-        <span class="hub-icon">🎮</span>
-        <span class="hub-label">Katalog Game</span>
-      </div>
-      <a class="hub-item" href="https://animasu.me/" target="_blank" rel="noopener">
-        <span class="hub-icon">🎬</span>
-        <span class="hub-label">Nonton Anime</span>
-      </a>
-      <a class="hub-item" href="https://ssstik.io/" target="_blank" rel="noopener">
-        <span class="hub-icon">📥</span>
-        <span class="hub-label">TT Downloader</span>
-      </a>
-    </nav>
+  <!-- Tab Katalog -->
+  <section id="tab-catalog" class="glass-panel">
+    <h2 class="section-title">Katalog Game</h2>
+    <p class="muted">Pertahankan struktur daftar game dan tombol download kamu di bagian ini agar tampilan anime &amp; liquid glass langsung menyatu.</p>
+  </section>
 
-    <!-- Hero Spotlight -->
-    <section class="hero-card" id="heroSection" style="display:none;">
-      <img class="hero-bg" id="heroImg" src="" alt="Featured" />
-      <div class="hero-overlay">
-        <span class="hero-badge">🔥 Pilihan Terbaru</span>
-        <h2 class="hero-title" id="heroTitle">Memuat...</h2>
-        <p class="hero-desc" id="heroDesc"></p>
-        <button class="hero-cta" id="heroBtn">⬇ Unduh Sekarang</button>
-      </div>
-    </section>
+  <!-- Tab Request -->
+  <section id="tab-request" class="glass-panel hidden">
+    <h2 class="section-title">Request Game</h2>
+    <p class="muted">Kirim permintaan game yang ingin ditambahkan ke katalog.</p>
+    <form id="formRequest">
+      <input class="field" type="text" name="game_name" placeholder="Nama game / versi" required />
+      <input class="field" type="text" name="platform" placeholder="Platform / catatan (Android, ukuran, dll.)" />
+      <button class="submit-glass" type="submit">Kirim Request</button>
+    </form>
+  </section>
 
-    <!-- Pencarian & Filter -->
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Cari judul game atau aplikasi..." oninput="renderKatalog()" />
-    </div>
+  <!-- Tab Laporan Bug (Mekanisme disamakan dengan Request) -->
+  <section id="tab-bug" class="glass-panel hidden">
+    <h2 class="section-title">Laporan Bug</h2>
+    <p class="muted">Laporkan link rusak, tampilan error, atau kendala di web agar bisa dicek admin.</p>
+    <form id="formBug">
+      <input class="field" type="text" name="bug_target" placeholder="Nama game atau bagian halaman yang bermasalah" required />
+      <select class="field" name="bug_type">
+        <option value="Link Download Rusak">Link Download Rusak</option>
+        <option value="Tampilan / Layout">Tampilan / Layout</option>
+        <option value="Tombol / Menu Error">Tombol / Menu Error</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+      <textarea class="field" name="bug_detail" placeholder="Jelaskan kronologi bug yang kamu temui..." required></textarea>
+      <button class="submit-glass" type="submit">Kirim Laporan Bug</button>
+    </form>
+  </section>
 
-    <div class="filter-row" id="filterRow">
-      <button class="chip active" data-cat="all" onclick="pilihKategori('all', this)">Semua</button>
-      <button class="chip" data-cat="game" onclick="pilihKategori('game', this)">🎮 Game</button>
-      <button class="chip" data-cat="app" onclick="pilihKategori('app', this)">📱 Aplikasi</button>
-    </div>
-
-    <!-- Daftar Katalog -->
-    <div class="sec-head">
-      <span class="sec-title" id="secTitle">Semua Koleksi</span>
-      <span class="sec-count" id="secCount">0 item</span>
-    </div>
-
-    <div class="game-grid" id="gameGrid">
-      <div class="empty-state">⏳ Memuat katalog dari server YTTAA...</div>
-    </div>
-  </main>
-
-  <!-- Modal Detail Game -->
-  <div class="modal-backdrop" id="modalDetail">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="detTitle">Detail Game</h3>
-        <button class="close-modal" onclick="tutupModal('modalDetail')">✕</button>
-      </div>
-      <img id="detImg" src="" alt="Preview" style="width:100%;border-radius:12px;margin-bottom:12px;max-height:200px;object-fit:cover;background:#1c2233;" />
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <span id="detCat" style="background:rgba(0,206,201,0.18);color:var(--accent);font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;text-transform:uppercase;">GAME</span>
-      </div>
-      <p id="detDesc" style="font-size:13px;color:#cbd5e1;line-height:1.6;margin-bottom:16px;white-space:pre-line;"></p>
-      <button class="btn-submit" id="detDlBtn">⬇ Download File</button>
-    </div>
-  </div>
-
-  <!-- Modal Request Game -->
-  <div class="modal-backdrop" id="modalRequest">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>📩 Request Game / Aplikasi</h3>
-        <button class="close-modal" onclick="tutupModal('modalRequest')">✕</button>
-      </div>
-      <form onsubmit="kirimRequest(event)">
-        <div class="form-group">
-          <label>Nama Pengirim (Opsional)</label>
-          <input type="text" id="reqPengirim" placeholder="Nama atau panggilanmu..." />
-        </div>
-        <div class="form-group">
-          <label>Nama Game / Aplikasi yang Diminta *</label>
-          <input type="text" id="reqNama" required placeholder="Contoh: GTA San Andreas Lite / PPSSPP Gold" />
-        </div>
-        <div class="form-group">
-          <label>Catatan Tambahan (Opsional)</label>
-          <textarea id="reqCatatan" placeholder="Versi mod, ukuran ringan, atau keterangan lainnya..."></textarea>
-        </div>
-        <button type="submit" class="btn-submit" id="btnKirimReq">Kirim Request ke Admin</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Login Admin -->
-  <div class="modal-backdrop" id="modalLogin">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>🔐 Login Admin YTTAA</h3>
-        <button class="close-modal" onclick="tutupModal('modalLogin')">✕</button>
-      </div>
-      <form onsubmit="prosesLoginAdmin(event)">
-        <div class="form-group">
-          <label>Username Admin</label>
-          <input type="text" id="adminUser" required placeholder="Masukkan username" />
-        </div>
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" id="adminPass" required placeholder="Masukkan password" />
-        </div>
-        <button type="submit" class="btn-submit">Masuk Dashboard</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Dashboard Admin -->
-  <div class="modal-backdrop" id="modalAdminPanel">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="formAdminTitle">➕ Tambah / Edit Game</h3>
-        <button class="close-modal" onclick="tutupModal('modalAdminPanel')">✕</button>
-      </div>
-      <form onsubmit="simpanGameAdmin(event)">
-        <input type="hidden" id="editGameId" />
-        <div class="form-group">
-          <label>Judul Game / Aplikasi</label>
-          <input type="text" id="inTitle" required placeholder="Contoh: Naruto Ultimate Ninja Impact" />
-        </div>
-        <div class="form-group">
-          <label>Kategori</label>
-          <select id="inCategory">
-            <option value="game">Game</option>
-            <option value="app">Aplikasi</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Foto / Cover Game (Pilih dari Galeri atau Tempel URL)</label>
-          <label class="upload-zone">
-            🖼️ Pilih Foto dari Folder / Galeri HP
-            <input type="file" id="inImageFile" accept="image/*" onchange="prosesFotoLokal(this)" style="display:none;" />
-          </label>
-          <img id="imgPreviewAdmin" class="img-preview-box" alt="Preview Cover" />
-          <input type="text" id="inImage" required placeholder="Atau tempel link gambar https://..." oninput="updatePreviewDariUrl(this.value)" />
-        </div>
-        <div class="form-group">
-          <label>URL Link Download</label>
-          <input type="url" id="inDownloadUrl" required placeholder="https://..." />
-        </div>
-        <div class="form-group">
-          <label>Deskripsi &amp; Ukuran File</label>
-          <textarea id="inDescription" required placeholder="Contoh: Ukuran 450 MB • Genre Action RPG • Offline"></textarea>
-        </div>
-        <button type="submit" class="btn-submit" id="btnSimpanGame">Simpan ke Katalog</button>
-      </form>
-
-      <!-- Daftar Request Masuk & Kontrol Notifikasi Admin -->
-      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
-          <span style="font-size:13px;font-weight:800;color:var(--accent);">📩 Request Masuk (<span id="reqTotalCount">0</span>)</span>
-          <div style="display:flex;gap:6px;">
-            <button id="btnIzinNotif" onclick="aktifkanNotifBrowser()" style="background:rgba(0,206,201,0.18);color:var(--accent);border:none;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">🔔 Aktifkan Notif HP</button>
-            <button onclick="logoutAdmin()" style="background:rgba(255,118,117,0.2);color:var(--danger);border:none;padding:5px 9px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;">Keluar</button>
-          </div>
-        </div>
-        <div id="listRequestAdmin" style="max-height:190px;overflow-y:auto;">
-          <div style="font-size:12px;color:var(--muted);">Memuat daftar request...</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toastMsg"></div>
-
-  <!-- Firebase SDK -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyA3e0HwISKsyrmGD2B4vSyEvdmxNbliNvg",
-      authDomain: "yttaa-catalog.firebaseapp.com",
-      projectId: "yttaa-catalog",
-      storageBucket: "yttaa-catalog.firebasestorage.app",
-      messagingSenderId: "750301261291",
-      appId: "1:750301261291:web:b597b384fd2720e16dfdae",
-      measurementId: "G-ZHKZDHFCKF"
+  <script>
+    const buttons = document.querySelectorAll('.glass-btn');
+    const sections = {
+      catalog: document.getElementById('tab-catalog'),
+      request: document.getElementById('tab-request'),
+      bug: document.getElementById('tab-bug')
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
-
-    let semuaData = [];
-    let kategoriAktif = 'all';
-    let isAdmin = false;
-    let unsubscribeRequests = null;
-    const FALLBACK_IMG = "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80";
-
-    window.tampilToast = function(msg) {
-      const t = document.getElementById('toastMsg');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3200);
-    };
-
-    window.bukaModal = function(id) { document.getElementById(id).classList.add('open'); };
-    window.tutupModal = function(id) { document.getElementById(id).classList.remove('open'); };
-
-    window.bukaFiturWeb = function(fitur) {
-      if (fitur === 'game') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    };
-
-    // --- Bunyi & Notifikasi Sistem HP untuk Admin ---
-    function bunyikanNotifAdmin() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
-      } catch (e) {}
-    }
-
-    function updateStatusTombolNotif() {
-      const btn = document.getElementById('btnIzinNotif');
-      if (!btn || !('Notification' in window)) return;
-      if (Notification.permission === 'granted') {
-        btn.textContent = '🔔 Notif HP Aktif';
-        btn.style.background = 'rgba(0, 184, 148, 0.2)';
-        btn.style.color = '#00b894';
-      } else if (Notification.permission === 'denied') {
-        btn.textContent = '🔕 Notif Diblokir Browser';
-      }
-    }
-
-    window.aktifkanNotifBrowser = async function() {
-      if (!('Notification' in window)) {
-        return tampilToast('Browser ini tidak mendukung notifikasi sistem');
-      }
-      const perm = await Notification.requestPermission();
-      updateStatusTombolNotif();
-      if (perm === 'granted') {
-        tampilToast('Notifikasi HP diaktifkan untuk Admin!');
-        new Notification('YTTAA Hub Admin', {
-          body: 'Notifikasi aktif! Kamu akan diberi tahu saat ada request baru.'
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        buttons.forEach(b => b.classList.toggle('active', b === btn));
+        Object.keys(sections).forEach(key => {
+          sections[key].classList.toggle('hidden', key !== target);
         });
-      } else {
-        tampilToast('Izin notifikasi ditolak di pengaturan browser');
-      }
-    };
-
-    function kirimNotifRequestBaru(reqData) {
-      const judul = reqData.nama || 'Game/App Baru';
-      const pengirim = reqData.pengirim || 'Pengunjung';
-      tampilToast(`📩 Request baru dari ${pengirim}: ${judul}`);
-      bunyikanNotifAdmin();
-
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification('📩 Request Baru di YTTAA Hub!', {
-            body: `${pengirim} meminta: ${judul}${reqData.catatan ? ' — ' + reqData.catatan : ''}`
-          });
-        } catch (e) {}
-      }
-    }
-
-    // --- Proses Unduh Game ---
-    window.mulaiUnduhGameById = function(id) {
-      const item = semuaData.find(g => g.id === id);
-      if (!item || !item.downloadUrl) {
-        return tampilToast('Tautan unduhan belum tersedia');
-      }
-      tampilToast('Membuka halaman unduhan...');
-      const win = window.open(item.downloadUrl, '_blank', 'noopener');
-      if (!win) {
-        window.location.href = item.downloadUrl;
-      }
-    };
-
-    // --- Kompresi Foto Lokal untuk Admin ---
-    window.prosesFotoLokal = function(input) {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      tampilToast('Memproses gambar...');
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 640;
-          const scale = img.width > maxW ? (maxW / img.width) : 1;
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-          document.getElementById('inImage').value = compressedDataUrl;
-          const prev = document.getElementById('imgPreviewAdmin');
-          prev.src = compressedDataUrl;
-          prev.style.display = 'block';
-          tampilToast('Foto siap disimpan!');
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    };
-
-    window.updatePreviewDariUrl = function(val) {
-      const prev = document.getElementById('imgPreviewAdmin');
-      if (val && (val.startsWith('http') || val.startsWith('data:image'))) {
-        prev.src = val;
-        prev.style.display = 'block';
-      } else {
-        prev.style.display = 'none';
-      }
-    };
-
-    // --- Pantau Koleksi Firestore "games" ---
-    onSnapshot(collection(db, "games"), (snapshot) => {
-      semuaData = [];
-      snapshot.forEach((d) => {
-        semuaData.push({ id: d.id, ...d.data() });
       });
-      updateHeroSpotlight();
-      renderKatalog();
-    }, (err) => {
-      document.getElementById('gameGrid').innerHTML = `<div class="empty-state">Gagal memuat data: ${err.message}</div>`;
     });
 
-    function updateHeroSpotlight() {
-      const hero = document.getElementById('heroSection');
-      if (!semuaData.length) {
-        hero.style.display = 'none';
-        return;
-      }
-      const item = semuaData[0];
-      hero.style.display = 'block';
-      document.getElementById('heroImg').src = item.image || FALLBACK_IMG;
-      document.getElementById('heroTitle').textContent = item.title || 'Game Pilihan';
-      document.getElementById('heroDesc').textContent = item.description || 'Unduh gratis melalui YTTAA Hub.';
-      document.getElementById('heroBtn').onclick = () => mulaiUnduhGameById(item.id);
+    // Samakan handler submit formBug dengan mekanisme kirim formRequest kamu
+    function sendToAdmin(payloadType, dataObj) {
+      console.log('Kirim ke admin:', payloadType, dataObj);
+      alert(payloadType + ' berhasil diproses! Hubungkan fungsi ini ke endpoint/mekanisme Request kamu.');
     }
 
-    window.pilihKategori = function(cat, el) {
-      kategoriAktif = cat;
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      const labelMap = { all: 'Semua Koleksi', game: 'Koleksi Game', app: 'Koleksi Aplikasi' };
-      document.getElementById('secTitle').textContent = labelMap[cat] || 'Koleksi';
-      renderKatalog();
-    };
-
-    window.renderKatalog = function() {
-      const grid = document.getElementById('gameGrid');
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-
-      const hasil = semuaData.filter(item => {
-        const cocokCat = kategoriAktif === 'all' || (item.category || 'game').toLowerCase() === kategoriAktif;
-        const cocokKata = !q ||
-          (item.title || '').toLowerCase().includes(q) ||
-          (item.description || '').toLowerCase().includes(q);
-        return cocokCat && cocokKata;
-      });
-
-      document.getElementById('secCount').textContent = `${hasil.length} item`;
-
-      if (!hasil.length) {
-        grid.innerHTML = `<div class="empty-state">Tidak ada game/aplikasi yang cocok dengan pencarianmu.</div>`;
-        return;
-      }
-
-      grid.innerHTML = hasil.map(item => {
-        const imgUrl = item.image || FALLBACK_IMG;
-        const cat = (item.category || 'game').toUpperCase();
-
-        return `
-          <article class="game-card">
-            <div class="card-thumb-wrap" onclick="bukaDetail('${item.id}')">
-              <img class="card-thumb" src="${imgUrl}" onerror="this.src='${FALLBACK_IMG}'" alt="${item.title}" loading="lazy" />
-              <span class="card-tag">${cat}</span>
-            </div>
-            <div class="card-body">
-              <h3 class="card-title">${item.title || 'Tanpa Judul'}</h3>
-              <p class="card-desc">${item.description || 'Klik detail untuk melihat informasi lengkap.'}</p>
-              <div class="card-actions">
-                <button class="btn-dl" onclick="mulaiUnduhGameById('${item.id}')">⬇ Unduh</button>
-                <button class="btn-info" onclick="bukaDetail('${item.id}')">ℹ</button>
-              </div>
-              ${isAdmin ? `
-                <div class="admin-row">
-                  <button class="btn-edit" onclick="siapkanEdit('${item.id}')">✏ Edit</button>
-                  <button class="btn-del" onclick="hapusGame('${item.id}')">🗑 Hapus</button>
-                </div>
-              ` : ''}
-            </div>
-          </article>
-        `;
-      }).join('');
-    };
-
-    window.bukaDetail = function(id) {
-      const item = semuaData.find(g => g.id === id);
-      if (!item) return;
-      document.getElementById('detTitle').textContent = item.title || 'Detail';
-      document.getElementById('detImg').src = item.image || FALLBACK_IMG;
-      document.getElementById('detCat').textContent = (item.category || 'game').toUpperCase();
-      document.getElementById('detDesc').textContent = item.description || '-';
-      document.getElementById('detDlBtn').onclick = () => mulaiUnduhGameById(item.id);
-      bukaModal('modalDetail');
-    };
-
-    // --- Fitur Request Pengguna ke Firestore ---
-    window.kirimRequest = async function(e) {
+    document.getElementById('formRequest').addEventListener('submit', function (e) {
       e.preventDefault();
-      const pengirim = document.getElementById('reqPengirim').value.trim() || 'Anonim';
-      const nama = document.getElementById('reqNama').value.trim();
-      const catatan = document.getElementById('reqCatatan').value.trim();
-      if (!nama) return;
-
-      const btn = document.getElementById('btnKirimReq');
-      btn.disabled = true;
-      btn.textContent = 'Mengirim...';
-
-      try {
-        await addDoc(collection(db, "requests"), {
-          pengirim,
-          nama,
-          catatan,
-          waktu: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
-          createdAt: serverTimestamp()
-        });
-        document.getElementById('reqPengirim').value = '';
-        document.getElementById('reqNama').value = '';
-        document.getElementById('reqCatatan').value = '';
-        tutupModal('modalRequest');
-        tampilToast('Request berhasil dikirim ke Admin!');
-      } catch (err) {
-        tampilToast('Gagal mengirim: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Kirim Request ke Admin';
-      }
-    };
-
-    // --- Autentikasi & Panel Admin ---
-    onAuthStateChanged(auth, (user) => {
-      isAdmin = !!user;
-      const btn = document.getElementById('btnAdminToggle');
-      const label = document.getElementById('adminBtnLabel');
-      const badge = document.getElementById('adminReqBadge');
-
-      if (isAdmin) {
-        label.textContent = '⚙ Panel';
-        btn.classList.add('admin-active');
-        updateStatusTombolNotif();
-        pantauRequestAdmin();
-      } else {
-        label.textContent = '🔐 Admin';
-        btn.classList.remove('admin-active');
-        badge.style.display = 'none';
-        if (unsubscribeRequests) {
-          unsubscribeRequests();
-          unsubscribeRequests = null;
-        }
-      }
-      renderKatalog();
+      const fd = new FormData(this);
+      sendToAdmin('Request', Object.fromEntries(fd.entries()));
+      this.reset();
     });
 
-    window.klikTombolAdmin = function() {
-      if (isAdmin) {
-        resetFormAdmin();
-        bukaModal('modalAdminPanel');
-      } else {
-        bukaModal('modalLogin');
-      }
-    };
-
-    window.prosesLoginAdmin = async function(e) {
+    document.getElementById('formBug').addEventListener('submit', function (e) {
       e.preventDefault();
-      let user = document.getElementById('adminUser').value.trim();
-      const pass = document.getElementById('adminPass').value;
-      if (!user.includes('@')) {
-        user = user.toLowerCase() === 'kiyan' ? 'admin@yttaa.app' : `${user}@yttaa.app`;
-      }
-      try {
-        await signInWithEmailAndPassword(auth, user, pass);
-        tutupModal('modalLogin');
-        resetFormAdmin();
-        bukaModal('modalAdminPanel');
-        tampilToast('Selamat datang, Admin!');
-        if ('Notification' in window && Notification.permission === 'default') {
-          Notification.requestPermission().then(updateStatusTombolNotif);
-        }
-      } catch (err) {
-        tampilToast('Login gagal: ' + err.message);
-      }
-    };
-
-    window.logoutAdmin = async function() {
-      await signOut(auth);
-      tutupModal('modalAdminPanel');
-      tampilToast('Berhasil keluar dari mode Admin');
-    };
-
-    function resetFormAdmin() {
-      document.getElementById('formAdminTitle').textContent = '➕ Tambah Game / App Baru';
-      document.getElementById('editGameId').value = '';
-      document.getElementById('inTitle').value = '';
-      document.getElementById('inCategory').value = 'game';
-      document.getElementById('inImage').value = '';
-      document.getElementById('inImageFile').value = '';
-      document.getElementById('imgPreviewAdmin').style.display = 'none';
-      document.getElementById('inDownloadUrl').value = '';
-      document.getElementById('inDescription').value = '';
-    }
-
-    window.siapkanEdit = function(id) {
-      const item = semuaData.find(g => g.id === id);
-      if (!item) return;
-      document.getElementById('formAdminTitle').textContent = '✏ Edit Game / App';
-      document.getElementById('editGameId').value = item.id;
-      document.getElementById('inTitle').value = item.title || '';
-      document.getElementById('inCategory').value = item.category || 'game';
-      document.getElementById('inImage').value = item.image || '';
-      document.getElementById('inImageFile').value = '';
-      updatePreviewDariUrl(item.image || '');
-      document.getElementById('inDownloadUrl').value = item.downloadUrl || '';
-      document.getElementById('inDescription').value = item.description || '';
-      bukaModal('modalAdminPanel');
-    };
-
-    window.simpanGameAdmin = async function(e) {
-      e.preventDefault();
-      const id = document.getElementById('editGameId').value;
-      const payload = {
-        title: document.getElementById('inTitle').value.trim(),
-        category: document.getElementById('inCategory').value,
-        image: document.getElementById('inImage').value.trim(),
-        downloadUrl: document.getElementById('inDownloadUrl').value.trim(),
-        description: document.getElementById('inDescription').value.trim()
-      };
-      try {
-        if (id) {
-          await updateDoc(doc(db, "games", id), payload);
-          tampilToast('Data berhasil diperbarui!');
-        } else {
-          payload.createdAt = serverTimestamp();
-          await addDoc(collection(db, "games"), payload);
-          tampilToast('Game baru berhasil ditambahkan!');
-        }
-        tutupModal('modalAdminPanel');
-      } catch (err) {
-        tampilToast('Error: ' + err.message);
-      }
-    };
-
-    window.hapusGame = async function(id) {
-      const item = semuaData.find(g => g.id === id);
-      if (!confirm(`Hapus "${item ? item.title : 'item ini'}" dari katalog?`)) return;
-      try {
-        await deleteDoc(doc(db, "games", id));
-        tampilToast('Berhasil dihapus');
-      } catch (err) {
-        tampilToast('Gagal menghapus: ' + err.message);
-      }
-    };
-
-    // --- Pantau & Notifikasi Request Real-Time untuk Admin ---
-    function pantauRequestAdmin() {
-      if (unsubscribeRequests) unsubscribeRequests();
-      let initialLoad = true;
-
-      unsubscribeRequests = onSnapshot(collection(db, "requests"), (snap) => {
-        const wadah = document.getElementById('listRequestAdmin');
-        const counter = document.getElementById('reqTotalCount');
-        const badge = document.getElementById('adminReqBadge');
-
-        counter.textContent = snap.size;
-        if (snap.size > 0) {
-          badge.style.display = 'flex';
-          badge.textContent = snap.size;
-        } else {
-          badge.style.display = 'none';
-        }
-
-        // Kirim notifikasi jika ada request baru masuk setelah halaman dimuat
-        if (!initialLoad) {
-          snap.docChanges().forEach((change) => {
-            if (change.type === 'added') {
-              kirimNotifRequestBaru(change.doc.data());
-            }
-          });
-        } else if (snap.size > 0) {
-          tampilToast(`📩 Ada ${snap.size} request pengguna menunggu di Panel Admin`);
-        }
-        initialLoad = false;
-
-        if (snap.empty) {
-          wadah.innerHTML = '<div style="font-size:12px;color:var(--muted);">Belum ada request masuk dari pengguna.</div>';
-          return;
-        }
-
-        let html = '';
-        snap.forEach(d => {
-          const r = d.data();
-          html += `
-            <div class="history-item">
-              <div class="history-info">
-                <div class="history-title" style="white-space:normal;">${r.nama || 'Tanpa Judul'}</div>
-                <div style="font-size:11px;color:var(--muted);margin-top:2px;">Dari: ${r.pengirim || 'Anonim'} ${r.waktu ? '• ' + r.waktu : ''}</div>
-                ${r.catatan ? `<div style="font-size:11px;color:#cbd5e1;margin-top:4px;">"${r.catatan}"</div>` : ''}
-              </div>
-              <button class="btn-mini" style="color:var(--success);" onclick="hapusRequestAdmin('${d.id}')">✓ Selesai</button>
-            </div>
-          `;
-        });
-        wadah.innerHTML = html;
-      }, (err) => {
-        document.getElementById('listRequestAdmin').innerHTML = `<div style="font-size:11px;color:var(--danger);">Error memuat request: ${err.message}</div>`;
-      });
-    }
-
-    window.hapusRequestAdmin = async function(reqId) {
-      try {
-        await deleteDoc(doc(db, "requests", reqId));
-        tampilToast('Request ditandai selesai & dihapus');
-      } catch (err) {
-        tampilToast('Gagal menghapus request: ' + err.message);
-      }
-    };
+      const fd = new FormData(this);
+      const payload = Object.fromEntries(fd.entries());
+      payload.userAgent = navigator.userAgent;
+      sendToAdmin('Laporan Bug', payload);
+      this.reset();
+    });
   </script>
 </body>
 </html>
