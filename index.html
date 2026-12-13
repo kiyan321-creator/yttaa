@@ -9,7 +9,7 @@
       --bg-base: #070912;
       --bg-grad-1: rgba(244, 114, 182, 0.22);
       --bg-grad-2: rgba(56, 189, 248, 0.22);
-      --bg-grad-3: rgba(139, 92, 246, 0.20);
+      --bg-grad-3: rgba(139, 92, 246, 0.22);
       --glass-surface: rgba(17, 22, 38, 0.58);
       --glass-card: rgba(22, 28, 48, 0.62);
       --glass-border: rgba(255, 255, 255, 0.16);
@@ -19,9 +19,6 @@
       --accent-cyan: #38bdf8;
       --accent-pink: #f472b6;
       --accent-purple: #8b5cf6;
-      --accent-green: #10b981;
-      --accent-amber: #f59e0b;
-      --accent-red: #ef4444;
     }
 
     * {
@@ -49,7 +46,6 @@
       margin: 0 auto;
     }
 
-    /* Liquid Glass Core */
     .liquid-glass {
       background: var(--glass-surface);
       backdrop-filter: blur(20px) saturate(160%);
@@ -60,7 +56,6 @@
         inset 0 1px 0 var(--glass-shine);
     }
 
-    /* Top Bar / Header */
     .top-bar {
       position: sticky;
       top: 10px;
@@ -150,7 +145,6 @@
       border-color: rgba(139, 92, 246, 0.48);
     }
 
-    /* Quick Tools & Search */
     .hero-box {
       border-radius: 22px;
       padding: 16px;
@@ -158,8 +152,6 @@
     }
 
     .search-row {
-      display: flex;
-      gap: 8px;
       margin-bottom: 12px;
     }
 
@@ -231,7 +223,6 @@
       color: var(--text-muted);
     }
 
-    /* Filter Chips */
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -258,7 +249,6 @@
       border-color: rgba(56, 189, 248, 0.6);
     }
 
-    /* Catalog Header */
     .catalog-head {
       display: flex;
       align-items: center;
@@ -280,7 +270,6 @@
       border: 1px solid rgba(56, 189, 248, 0.28);
     }
 
-    /* Game Grid & Cards */
     .game-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -358,11 +347,6 @@
       color: #ffffff;
       background: linear-gradient(135deg, #6366f1, #ec4899);
       box-shadow: 0 4px 14px rgba(236, 72, 153, 0.32);
-      transition: opacity 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-download:active {
-      transform: scale(0.98);
     }
 
     .btn-report-mini {
@@ -375,7 +359,6 @@
       cursor: pointer;
     }
 
-    /* Modals (Request, Bug Report, Admin) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -400,7 +383,7 @@
       overflow-y: auto;
       border-radius: 24px;
       padding: 18px;
-      background: rgba(16, 21, 37, 0.88);
+      background: rgba(16, 21, 37, 0.9);
       backdrop-filter: blur(24px) saturate(160%);
       -webkit-backdrop-filter: blur(24px) saturate(160%);
       border: 1px solid var(--glass-border);
@@ -454,7 +437,6 @@
       cursor: pointer;
     }
 
-    /* Admin Tabs & List */
     .admin-tabs {
       display: flex;
       gap: 6px;
@@ -542,7 +524,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Header Liquid Glass -->
     <header class="top-bar liquid-glass">
       <div class="brand-wrap">
         <div class="brand-badge">YT</div>
@@ -559,7 +540,6 @@
       </div>
     </header>
 
-    <!-- Search & Quick Menu -->
     <section class="hero-box liquid-glass">
       <div class="search-row">
         <input
@@ -590,7 +570,6 @@
       </div>
     </section>
 
-    <!-- Filter Kategori -->
     <div class="filter-bar" id="filterBar">
       <button class="chip active" type="button" data-cat="ALL" onclick="setCategory('ALL', this)">Semua</button>
       <button class="chip" type="button" data-cat="Mod" onclick="setCategory('Mod', this)">Mod</button>
@@ -598,17 +577,15 @@
       <button class="chip" type="button" data-cat="Action" onclick="setCategory('Action', this)">Action</button>
     </div>
 
-    <!-- Header Katalog -->
     <div class="catalog-head">
       <h2>Daftar Game</h2>
       <span class="item-count" id="itemCount">0 item</span>
     </div>
 
-    <!-- Daftar Kartu Game -->
     <main class="game-grid" id="gameGrid"></main>
   </div>
 
-  <!-- MODAL REQUEST GAME -->
+  <!-- MODAL REQUEST -->
   <div class="modal-backdrop" id="modalRequest">
     <div class="modal-card">
       <div class="modal-head">
@@ -629,7 +606,7 @@
     </div>
   </div>
 
-  <!-- MODAL LAPORAN BUG (Mekanisme sama seperti Request -> masuk ke Admin) -->
+  <!-- MODAL LAPORAN BUG (Mekanisme disamakan dengan Request -> Firebase) -->
   <div class="modal-backdrop" id="modalBug">
     <div class="modal-card">
       <div class="modal-head">
@@ -667,7 +644,6 @@
         <button class="close-btn" type="button" onclick="closeModal('modalAdmin')">✕</button>
       </div>
 
-      <!-- Login Admin -->
       <div id="adminLoginBox">
         <div class="field-group">
           <label>Masukkan PIN Admin (Default: 1234)</label>
@@ -676,7 +652,6 @@
         <button class="btn-primary" type="button" onclick="verifyAdmin()">Masuk Admin</button>
       </div>
 
-      <!-- Dashboard Admin -->
       <div id="adminDashboard" class="hidden">
         <div class="admin-tabs">
           <button class="admin-tab active" type="button" onclick="switchAdminTab('games', this)">+ Game</button>
@@ -684,7 +659,6 @@
           <button class="admin-tab" type="button" onclick="switchAdminTab('bugs', this)">Bug (<span id="countBug">0</span>)</button>
         </div>
 
-        <!-- Tab Tambah / Kelola Game -->
         <div id="adminTab-games">
           <form onsubmit="adminAddGame(event)">
             <div class="field-group">
@@ -716,12 +690,10 @@
           </div>
         </div>
 
-        <!-- Tab Daftar Request Masuk -->
         <div id="adminTab-requests" class="hidden">
           <div id="adminRequestList"></div>
         </div>
 
-        <!-- Tab Daftar Laporan Bug Masuk -->
         <div id="adminTab-bugs" class="hidden">
           <div id="adminBugList"></div>
         </div>
@@ -729,7 +701,22 @@
     </div>
   </div>
 
+  <!-- Firebase Compat SDK (Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
   <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyA3e0HwISKsyrmGD2B4vSyEvdmxNbliNvg",
+      authDomain: "yttaa-catalog.firebaseapp.com",
+      databaseURL: "https://yttaa-catalog-default-rtdb.firebaseio.com",
+      projectId: "yttaa-catalog",
+      storageBucket: "yttaa-catalog.firebasestorage.app",
+      messagingSenderId: "750301261291",
+      appId: "1:750301261291:web:b597b384fd2720e16dfdae",
+      measurementId: "G-ZHKZDHFCKF"
+    };
+
     const ADMIN_PIN = "1234";
     const STORAGE_GAMES = "yttaa_catalog_games_v1";
     const STORAGE_REQUESTS = "yttaa_catalog_requests_v1";
@@ -754,10 +741,14 @@
       }
     ];
 
+    let dbRef = null;
     let activeCategory = "ALL";
     let isAdminUnlocked = false;
+    let cachedGames = loadLocal(STORAGE_GAMES, DEFAULT_GAMES);
+    let cachedRequests = loadLocal(STORAGE_REQUESTS, []);
+    let cachedBugs = loadLocal(STORAGE_BUGS, []);
 
-    function loadData(key, fallback) {
+    function loadLocal(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
@@ -766,17 +757,56 @@
       }
     }
 
-    function saveData(key, value) {
+    function saveLocal(key, value) {
       localStorage.setItem(key, JSON.stringify(value));
     }
 
-    function getGames() {
-      const list = loadData(STORAGE_GAMES, null);
-      if (!list) {
-        saveData(STORAGE_GAMES, DEFAULT_GAMES);
-        return DEFAULT_GAMES;
+    function initFirebaseIfConfigured() {
+      if (!FIREBASE_CONFIG.databaseURL) {
+        return;
       }
-      return list;
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        const db = firebase.database();
+        dbRef = {
+          games: db.ref("yttaa/games"),
+          requests: db.ref("yttaa/requests"),
+          bugs: db.ref("yttaa/bugs")
+        };
+
+        dbRef.games.on("value", snap => {
+          const val = snap.val();
+          if (Array.isArray(val) && val.length > 0) {
+            cachedGames = val;
+          } else if (val && typeof val === "object") {
+            cachedGames = Object.values(val);
+          } else {
+            cachedGames = DEFAULT_GAMES;
+            dbRef.games.set(DEFAULT_GAMES);
+          }
+          saveLocal(STORAGE_GAMES, cachedGames);
+          renderGames();
+          if (isAdminUnlocked) renderAdminInbox();
+        });
+
+        dbRef.requests.on("value", snap => {
+          const val = snap.val();
+          cachedRequests = val ? Object.values(val).sort((a, b) => (b.id || 0) - (a.id || 0)) : [];
+          saveLocal(STORAGE_REQUESTS, cachedRequests);
+          if (isAdminUnlocked) renderAdminInbox();
+        });
+
+        dbRef.bugs.on("value", snap => {
+          const val = snap.val();
+          cachedBugs = val ? Object.values(val).sort((a, b) => (b.id || 0) - (a.id || 0)) : [];
+          saveLocal(STORAGE_BUGS, cachedBugs);
+          if (isAdminUnlocked) renderAdminInbox();
+        });
+      } catch (err) {
+        console.warn("Firebase belum aktif, memakai penyimpanan lokal:", err);
+      }
     }
 
     function setCategory(cat, btn) {
@@ -796,8 +826,7 @@
 
     function renderGames() {
       const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const allGames = getGames();
-      const filtered = allGames.filter(g => {
+      const filtered = cachedGames.filter(g => {
         const matchCat = activeCategory === "ALL" || (g.category || "").toLowerCase() === activeCategory.toLowerCase();
         const matchQuery = !query
           || (g.title || "").toLowerCase().includes(query)
@@ -843,55 +872,59 @@
       openModal("modalBug");
     }
 
-    /* Mekanisme Request */
-    function submitRequest(e) {
+    async function pushInboxRecord(typeKey, storageKey, payload) {
+      if (dbRef && dbRef[typeKey]) {
+        await dbRef[typeKey].child(String(payload.id)).set(payload);
+      } else {
+        const list = loadLocal(storageKey, []);
+        list.unshift(payload);
+        saveLocal(storageKey, list);
+        if (typeKey === "requests") cachedRequests = list;
+        if (typeKey === "bugs") cachedBugs = list;
+        if (isAdminUnlocked) renderAdminInbox();
+      }
+    }
+
+    async function submitRequest(e) {
       e.preventDefault();
       const title = document.getElementById("reqTitle").value.trim();
       const note = document.getElementById("reqNote").value.trim();
       if (!title) return;
 
-      const list = loadData(STORAGE_REQUESTS, []);
-      list.unshift({
+      await pushInboxRecord("requests", STORAGE_REQUESTS, {
         id: Date.now(),
         title,
         note,
         time: new Date().toLocaleString("id-ID")
       });
-      saveData(STORAGE_REQUESTS, list);
 
       document.getElementById("reqTitle").value = "";
       document.getElementById("reqNote").value = "";
       closeModal("modalRequest");
-      alert("Request berhasil dikirim dan masuk ke daftar Admin!");
-      if (isAdminUnlocked) renderAdminInbox();
+      alert("Request berhasil dikirim!");
     }
 
-    /* Mekanisme Laporan Bug (Sama persis seperti Request -> masuk ke Admin) */
-    function submitBugReport(e) {
+    async function submitBugReport(e) {
       e.preventDefault();
       const target = document.getElementById("bugTarget").value.trim();
       const type = document.getElementById("bugType").value;
       const detail = document.getElementById("bugDetail").value.trim();
       if (!target || !detail) return;
 
-      const list = loadData(STORAGE_BUGS, []);
-      list.unshift({
+      await pushInboxRecord("bugs", STORAGE_BUGS, {
         id: Date.now(),
         target,
         type,
         detail,
         time: new Date().toLocaleString("id-ID")
       });
-      saveData(STORAGE_BUGS, list);
 
       document.getElementById("bugTarget").value = "";
       document.getElementById("bugDetail").value = "";
       closeModal("modalBug");
-      alert("Laporan bug berhasil dikirim dan bisa langsung dibaca oleh Admin!");
-      if (isAdminUnlocked) renderAdminInbox();
+      alert("Laporan bug berhasil dikirim dan bisa dibaca oleh Admin!");
     }
 
-    /* Admin Logic */
     function openAdminModal() {
       openModal("modalAdmin");
       if (isAdminUnlocked) {
@@ -920,61 +953,69 @@
       renderAdminInbox();
     }
 
-    function adminAddGame(e) {
+    async function adminAddGame(e) {
       e.preventDefault();
-      const title = document.getElementById("gTitle").value.trim();
-      const category = document.getElementById("gCategory").value.trim() || "Mod";
-      const image = document.getElementById("gImage").value.trim();
-      const url = document.getElementById("gUrl").value.trim();
-      const desc = document.getElementById("gDesc").value.trim();
-
-      const games = getGames();
-      games.unshift({
+      const newGame = {
         id: Date.now(),
-        title,
-        category,
-        image,
-        url,
-        desc
-      });
-      saveData(STORAGE_GAMES, games);
+        title: document.getElementById("gTitle").value.trim(),
+        category: document.getElementById("gCategory").value.trim() || "Mod",
+        image: document.getElementById("gImage").value.trim(),
+        url: document.getElementById("gUrl").value.trim(),
+        desc: document.getElementById("gDesc").value.trim()
+      };
+
+      const updated = [newGame, ...cachedGames];
+      cachedGames = updated;
+      saveLocal(STORAGE_GAMES, updated);
+
+      if (dbRef && dbRef.games) {
+        await dbRef.games.set(updated);
+      }
 
       e.target.reset();
       document.getElementById("gCategory").value = "Mod";
       renderGames();
       renderAdminInbox();
-      alert("Game berhasil ditambahkan ke katalog!");
+      alert("Game berhasil disimpan ke katalog!");
     }
 
-    function deleteGame(id) {
-      const games = getGames().filter(g => g.id !== id);
-      saveData(STORAGE_GAMES, games);
+    async function deleteGame(id) {
+      const updated = cachedGames.filter(g => g.id !== id);
+      cachedGames = updated;
+      saveLocal(STORAGE_GAMES, updated);
+      if (dbRef && dbRef.games) {
+        await dbRef.games.set(updated);
+      }
       renderGames();
       renderAdminInbox();
     }
 
-    function deleteRequest(id) {
-      const list = loadData(STORAGE_REQUESTS, []).filter(r => r.id !== id);
-      saveData(STORAGE_REQUESTS, list);
+    async function deleteRequest(id) {
+      const updated = cachedRequests.filter(r => r.id !== id);
+      cachedRequests = updated;
+      saveLocal(STORAGE_REQUESTS, updated);
+      if (dbRef && dbRef.requests) {
+        await dbRef.requests.child(String(id)).remove();
+      }
       renderAdminInbox();
     }
 
-    function deleteBug(id) {
-      const list = loadData(STORAGE_BUGS, []).filter(b => b.id !== id);
-      saveData(STORAGE_BUGS, list);
+    async function deleteBug(id) {
+      const updated = cachedBugs.filter(b => b.id !== id);
+      cachedBugs = updated;
+      saveLocal(STORAGE_BUGS, updated);
+      if (dbRef && dbRef.bugs) {
+        await dbRef.bugs.child(String(id)).remove();
+      }
       renderAdminInbox();
     }
 
     function renderAdminInbox() {
-      const games = getGames();
-      const reqs = loadData(STORAGE_REQUESTS, []);
-      const bugs = loadData(STORAGE_BUGS, []);
+      document.getElementById("countReq").textContent = cachedRequests.length;
+      document.getElementById("countBug").textContent = cachedBugs.length;
 
-      document.getElementById("countReq").textContent = reqs.length;
-      document.getElementById("countBug").textContent = bugs.length;
-
-      document.getElementById("adminGameList").innerHTML = games.length
-        ? games.map(g => `
+      document.getElementById("adminGameList").innerHTML = cachedGames.length
+        ? cachedGames.map(g => `
           <div class="inbox-item">
             <div class="inbox-item-head">
               <strong>${escapeHtml(g.title)}</strong>
@@ -985,8 +1026,8 @@
         `).join("")
         : `<p style="color:var(--text-muted);font-size:0.82rem;">Belum ada game.</p>`;
 
-      document.getElementById("adminRequestList").innerHTML = reqs.length
-        ? reqs.map(r => `
+      document.getElementById("adminRequestList").innerHTML = cachedRequests.length
+        ? cachedRequests.map(r => `
           <div class="inbox-item">
             <div class="inbox-item-head">
               <strong>✦ ${escapeHtml(r.title)}</strong>
@@ -998,8 +1039,8 @@
         `).join("")
         : `<p style="color:var(--text-muted);font-size:0.82rem;">Belum ada request game masuk.</p>`;
 
-      document.getElementById("adminBugList").innerHTML = bugs.length
-        ? bugs.map(b => `
+      document.getElementById("adminBugList").innerHTML = cachedBugs.length
+        ? cachedBugs.map(b => `
           <div class="inbox-item">
             <div class="inbox-item-head">
               <strong>🐞 ${escapeHtml(b.target)}</strong>
@@ -1015,6 +1056,7 @@
         : `<p style="color:var(--text-muted);font-size:0.82rem;">Belum ada laporan bug masuk.</p>`;
     }
 
+    initFirebaseIfConfigured();
     renderGames();
   </script>
 </body>
