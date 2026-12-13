@@ -109,11 +109,11 @@
 
     .container { max-width: 760px; margin: 0 auto; padding: 16px; }
 
-    /* Bilah Menu Pintas Katalog & Unduhan */
+    /* Bilah Menu Pintas */
     .hub-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       margin-bottom: 18px;
     }
     .hub-item {
@@ -123,7 +123,7 @@
       border: 1px solid var(--glass-border);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--glass-shine);
       border-radius: 16px;
-      padding: 11px 8px;
+      padding: 12px 10px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.2s, background 0.2s;
@@ -137,19 +137,7 @@
       border-color: rgba(0, 206, 201, 0.55);
     }
     .hub-icon { font-size: 20px; margin-bottom: 4px; display: block; }
-    .hub-label { font-size: 11px; font-weight: 700; display: block; }
-    .badge-count {
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      background: linear-gradient(135deg, var(--accent), var(--pink));
-      color: #090b14;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 10px;
-      display: none;
-    }
+    .hub-label { font-size: 12px; font-weight: 700; display: block; }
 
     /* Hero Spotlight */
     .hero-card {
@@ -548,7 +536,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .history-meta { font-size: 11px; color: var(--accent); margin-top: 3px; }
     .btn-mini {
       background: var(--surface-2);
       border: 1px solid var(--glass-border);
@@ -612,7 +599,7 @@
   </header>
 
   <main class="container">
-    <!-- Navigasi Pintas Katalog & Unduhan -->
+    <!-- Navigasi Pintas -->
     <nav class="hub-strip">
       <div class="hub-item active" onclick="bukaFiturWeb('game')">
         <span class="hub-icon">🎮</span>
@@ -621,11 +608,6 @@
       <div class="hub-item" onclick="bukaModalBug('')">
         <span class="hub-icon">🐞</span>
         <span class="hub-label">Laporan Bug</span>
-      </div>
-      <div class="hub-item" onclick="bukaModalUnduhan()">
-        <span class="badge-count" id="dlBadgeCount">0</span>
-        <span class="hub-icon">📂</span>
-        <span class="hub-label">Unduhan</span>
       </div>
     </nav>
 
@@ -680,29 +662,6 @@
     </div>
   </div>
 
-  <!-- Modal Unduhan & Pemutar File Lokal Web -->
-  <div class="modal-backdrop" id="modalUnduhan">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>📂 Riwayat Unduhan</h3>
-        <button class="close-modal" onclick="tutupModal('modalUnduhan')">✕</button>
-      </div>
-
-      <label class="upload-zone" style="margin-bottom:12px;">
-        🎬 Buka &amp; Putar Video / Audio dari HP
-        <input type="file" accept="video/*,audio/*" onchange="putarMediaLokalWeb(this)" style="display:none;" />
-      </label>
-
-      <div id="wadahPlayerWeb" style="display:none;margin-bottom:14px;background:var(--bg);padding:10px;border-radius:12px;border:1px solid var(--border);"></div>
-
-      <div id="listRiwayatWeb" style="max-height:260px;overflow-y:auto;"></div>
-
-      <button onclick="hapusSemuaRiwayatWeb()" style="width:100%;margin-top:10px;padding:10px;background:rgba(255,118,117,0.16);color:var(--danger);border:none;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;">
-        Hapus Semua Riwayat
-      </button>
-    </div>
-  </div>
-
   <!-- Modal Request Game -->
   <div class="modal-backdrop" id="modalRequest">
     <div class="modal-box">
@@ -728,7 +687,7 @@
     </div>
   </div>
 
-  <!-- Modal Laporan Bug (Mekanisme sama seperti Request ke Firestore) -->
+  <!-- Modal Laporan Bug -->
   <div class="modal-backdrop" id="modalBug">
     <div class="modal-box">
       <div class="modal-head">
@@ -885,106 +844,12 @@
       }
     };
 
-    // --- Manajemen Riwayat Unduhan Web (LocalStorage) ---
-    function ambilRiwayatWeb() {
-      try {
-        const list = JSON.parse(localStorage.getItem('yttaa_web_downloads') || '[]');
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function simpanRiwayatWeb(list) {
-      try {
-        localStorage.setItem('yttaa_web_downloads', JSON.stringify(list.slice(0, 30)));
-      } catch (e) {}
-      updateBadgeUnduhan();
-    }
-
-    function updateBadgeUnduhan() {
-      const list = ambilRiwayatWeb();
-      const badge = document.getElementById('dlBadgeCount');
-      if (list.length > 0) {
-        badge.style.display = 'inline-block';
-        badge.textContent = list.length;
-      } else {
-        badge.style.display = 'none';
-      }
-    }
-
-    window.bukaModalUnduhan = function() {
-      renderRiwayatWeb();
-      bukaModal('modalUnduhan');
-    };
-
-    function renderRiwayatWeb() {
-      const wadah = document.getElementById('listRiwayatWeb');
-      const list = ambilRiwayatWeb();
-      if (!list.length) {
-        wadah.innerHTML = '<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:12px;">Belum ada riwayat unduhan.<br>Klik tombol Unduh pada game untuk mulai mengunduh.</div>';
-        return;
-      }
-      wadah.innerHTML = list.map((item, idx) => `
-        <div class="history-item">
-          <div class="history-info">
-            <div class="history-title">🎮 ${item.title}</div>
-            <div class="history-meta">${item.category.toUpperCase()} • ${item.waktu}</div>
-          </div>
-          <a class="btn-mini" href="${item.url}" target="_blank" rel="noopener">Buka Link</a>
-          <button class="btn-mini" style="color:var(--danger);" onclick="hapusSatuRiwayatWeb(${idx})">✕</button>
-        </div>
-      `).join('');
-    }
-
-    window.hapusSatuRiwayatWeb = function(idx) {
-      const list = ambilRiwayatWeb();
-      list.splice(idx, 1);
-      simpanRiwayatWeb(list);
-      renderRiwayatWeb();
-    };
-
-    window.hapusSemuaRiwayatWeb = function() {
-      simpanRiwayatWeb([]);
-      renderRiwayatWeb();
-      tampilToast('Riwayat unduhan dibersihkan');
-    };
-
-    window.putarMediaLokalWeb = function(input) {
-      const file = input.files && input.files[0];
-      const wadah = document.getElementById('wadahPlayerWeb');
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      const isAudio = file.type.startsWith('audio') || file.name.toLowerCase().endsWith('.mp3');
-      wadah.style.display = 'block';
-      wadah.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span style="font-size:12px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px;">${file.name}</span>
-          <button onclick="document.getElementById('wadahPlayerWeb').style.display='none';document.getElementById('wadahPlayerWeb').innerHTML='';" style="background:var(--surface-2);color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">✕</button>
-        </div>
-        ${isAudio
-          ? `<audio controls autoplay src="${url}" style="width:100%;"></audio>`
-          : `<video controls autoplay playsinline src="${url}" style="width:100%;max-height:220px;border-radius:8px;background:#000;"></video>`}
-      `;
-    };
-
     // --- Proses Unduh Game di Web ---
     window.mulaiUnduhGameById = function(id) {
       const item = semuaData.find(g => g.id === id);
       if (!item || !item.downloadUrl) {
         return tampilToast('Tautan unduhan belum tersedia');
       }
-
-      const list = ambilRiwayatWeb();
-      const waktu = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      list.unshift({
-        title: item.title || 'Game YTTAA',
-        category: item.category || 'game',
-        url: item.downloadUrl,
-        waktu: waktu
-      });
-      simpanRiwayatWeb(list);
-
       tampilToast('Membuka halaman unduhan...');
       const win = window.open(item.downloadUrl, '_blank', 'noopener');
       if (!win) {
@@ -1161,7 +1026,7 @@
       }
     };
 
-    // --- Fitur Laporan Bug Pengguna ke Firestore (Mekanisme sama seperti Request) ---
+    // --- Fitur Laporan Bug Pengguna ke Firestore ---
     window.kirimBug = async function(e) {
       e.preventDefault();
       const pelapor = document.getElementById('bugPelapor').value.trim() || 'Anonim';
@@ -1393,8 +1258,6 @@
         tampilToast('Gagal menghapus laporan bug: ' + err.message);
       }
     };
-
-    updateBadgeUnduhan();
   </script>
 </body>
 </html>
