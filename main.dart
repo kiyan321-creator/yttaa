@@ -233,139 +233,142 @@ class _ChatPageState extends State<ChatPage> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: _messages.isEmpty
-                ? _tampilanAwal()
-                : ListView.builder(
-                    controller: _scrollController,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    itemCount: _messages.length,
-                    itemBuilder: (_, i) {
-                      final isUser = _messages[i]['role'] == 'user';
-                      final teks = _messages[i]['text']?.toString() ?? '';
-                      if (isUser) {
-                        return Align(
-                          alignment: Alignment.centerRight,
-                          child: Container(
-                            margin: const EdgeInsets.symmetric(vertical: 6),
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                            constraints: BoxConstraints(
-                              maxWidth: MediaQuery.of(context).size.width * 0.78,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF2B1E4A),
-                              borderRadius: const BorderRadius.only(
-                                topLeft: Radius.circular(18),
-                                topRight: Radius.circular(18),
-                                bottomLeft: Radius.circular(18),
-                                bottomRight: Radius.circular(4),
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: _messages.isEmpty
+                  ? _tampilanAwal()
+                  : ListView.builder(
+                      controller: _scrollController,
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      itemCount: _messages.length,
+                      itemBuilder: (_, i) {
+                        final isUser = _messages[i]['role'] == 'user';
+                        final teks = _messages[i]['text']?.toString() ?? '';
+                        if (isUser) {
+                          return Align(
+                            alignment: Alignment.centerRight,
+                            child: Container(
+                              margin: const EdgeInsets.symmetric(vertical: 6),
+                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              constraints: BoxConstraints(
+                                maxWidth: MediaQuery.of(context).size.width * 0.78,
                               ),
-                              border: Border.all(color: const Color(0xFF5A3E9E)),
-                            ),
-                            child: SelectableText(
-                              teks,
-                              style: const TextStyle(color: Colors.white, fontSize: 15),
-                            ),
-                          ),
-                        );
-                      } else {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                margin: const EdgeInsets.only(top: 2, right: 10),
-                                padding: const EdgeInsets.all(6),
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Color(0xFF23193B),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF2B1E4A),
+                                borderRadius: const BorderRadius.only(
+                                  topLeft: Radius.circular(18),
+                                  topRight: Radius.circular(18),
+                                  bottomLeft: Radius.circular(18),
+                                  bottomRight: Radius.circular(4),
                                 ),
-                                child: const Icon(
-                                  Icons.auto_awesome,
-                                  size: 16,
-                                  color: Color(0xFFC77DFF),
-                                ),
+                                border: Border.all(color: const Color(0xFF5A3E9E)),
                               ),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    SelectableText(
-                                      teks,
-                                      style: const TextStyle(
-                                        color: Color(0xFFEDE9FE),
-                                        fontSize: 15,
-                                        height: 1.45,
+                              child: SelectableText(
+                                teks,
+                                style: const TextStyle(color: Colors.white, fontSize: 15),
+                              ),
+                            ),
+                          );
+                        } else {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  margin: const EdgeInsets.only(top: 2, right: 10),
+                                  padding: const EdgeInsets.all(6),
+                                  decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Color(0xFF23193B),
+                                  ),
+                                  child: const Icon(
+                                    Icons.auto_awesome,
+                                    size: 16,
+                                    color: Color(0xFFC77DFF),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      SelectableText(
+                                        teks,
+                                        style: const TextStyle(
+                                          color: Color(0xFFEDE9FE),
+                                          fontSize: 15,
+                                          height: 1.45,
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    InkWell(
-                                      onTap: () {
-                                        Clipboard.setData(ClipboardData(text: teks));
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          const SnackBar(
-                                            duration: Duration(seconds: 1),
-                                            content: Text('Teks disalin'),
-                                          ),
-                                        );
-                                      },
-                                      child: const Padding(
-                                        padding: EdgeInsets.symmetric(vertical: 4),
-                                        child: Icon(Icons.copy, size: 15, color: Colors.white38),
+                                      const SizedBox(height: 4),
+                                      InkWell(
+                                        onTap: () {
+                                          Clipboard.setData(ClipboardData(text: teks));
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(
+                                              duration: Duration(seconds: 1),
+                                              content: Text('Teks disalin'),
+                                            ),
+                                          );
+                                        },
+                                        child: const Padding(
+                                          padding: EdgeInsets.symmetric(vertical: 4),
+                                          child: Icon(Icons.copy, size: 15, color: Colors.white38),
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        );
-                      }
-                    },
-                  ),
-          ),
-          if (_isLoading)
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: LinearProgressIndicator(
-                color: Color(0xFFC77DFF),
-                backgroundColor: Color(0xFF1E1633),
+                              ],
+                            ),
+                          );
+                        }
+                      },
+                    ),
+            ),
+            if (_isLoading)
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: LinearProgressIndicator(
+                  color: Color(0xFFC77DFF),
+                  backgroundColor: Color(0xFF1E1633),
+                ),
               ),
-            ),
-          Container(
-            margin: const EdgeInsets.fromLTRB(12, 8, 12, 16),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            decoration: BoxDecoration(
-              color: const Color(0xFF1A1625),
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: const Color(0xFF3C2A63)),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _controller,
-                    style: const TextStyle(color: Colors.white),
-                    maxLines: 4,
-                    minLines: 1,
-                    decoration: const InputDecoration(
-                      hintText: 'Tanya R.S.O AI...',
-                      hintStyle: TextStyle(color: Colors.white38),
-                      border: InputBorder.none,
+            Container(
+              margin: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1A1625),
+                borderRadius: BorderRadius.circular(28),
+                border: Border.all(color: const Color(0xFF3C2A63)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _controller,
+                      style: const TextStyle(color: Colors.white),
+                      maxLines: 4,
+                      minLines: 1,
+                      decoration: const InputDecoration(
+                        hintText: 'Tanya R.S.O AI...',
+                        hintStyle: TextStyle(color: Colors.white38),
+                        border: InputBorder.none,
+                      ),
                     ),
                   ),
-                ),
-                IconButton(
-                  onPressed: _isLoading ? null : () => _kirimPesan(),
-                  icon: const Icon(Icons.send_rounded, color: Color(0xFFC77DFF)),
-                ),
-              ],
+                  IconButton(
+                    onPressed: _isLoading ? null : () => _kirimPesan(),
+                    icon: const Icon(Icons.send_rounded, color: Color(0xFFC77DFF)),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
