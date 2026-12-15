@@ -24,13 +24,13 @@ class ChatPage extends StatefulWidget {
 }
 
 class _ChatPageState extends State<ChatPage> {
-  final List> _messages = [];
+  final List _messages = [];
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   String _apiKey = '';
   bool _isLoading = false;
 
-  final List<String> _saranPrompt = [
+  final List _saranPrompt = [
     '✨ Rekomendasi anime seru',
     '💡 Jelaskan materi sulit dengan simpel',
     '📖 Buatkan cerita pendek vibes anime',
@@ -121,7 +121,7 @@ class _ChatPageState extends State<ChatPage> {
         return {
           'role': m['role'] == 'user' ? 'user' : 'model',
           'parts': [
-            {'text': m['text'] ?? ''}
+            {'text': m['text']?.toString() ?? ''}
           ]
         };
       }).toList();
@@ -192,11 +192,12 @@ class _ChatPageState extends State<ChatPage> {
               runSpacing: 10,
               alignment: WrapAlignment.center,
               children: _saranPrompt.map((saran) {
+                final teksSaran = saran.toString();
                 return ActionChip(
                   backgroundColor: const Color(0xFF1A1625),
                   side: const BorderSide(color: Color(0xFF3C2A63)),
-                  label: Text(saran, style: const TextStyle(color: Color(0xFFE0AAFF))),
-                  onPressed: () => _kirimPesan(saran),
+                  label: Text(teksSaran, style: const TextStyle(color: Color(0xFFE0AAFF))),
+                  onPressed: () => _kirimPesan(teksSaran),
                 );
               }).toList(),
             ),
@@ -243,7 +244,7 @@ class _ChatPageState extends State<ChatPage> {
                     itemCount: _messages.length,
                     itemBuilder: (_, i) {
                       final isUser = _messages[i]['role'] == 'user';
-                      final teks = _messages[i]['text'] ?? '';
+                      final teks = _messages[i]['text']?.toString() ?? '';
                       if (isUser) {
                         return Align(
                           alignment: Alignment.centerRight,
